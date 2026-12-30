@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-180.png">
-<title>Ceklis Alat Mayapada</title>
+<title>Cathlab</title>
 <style>
 @font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(nunito.woff2) format('woff2')}
 @font-face{font-family:Quicksand;font-weight:300 700;font-display:swap;src:url(quicksand.woff2) format('woff2')}
@@ -258,6 +258,13 @@ nav .isian,nav .lain{display:flex}
 header{position:sticky;top:0;z-index:5}
 html{scroll-padding-top:150px}
 @media(min-width:900px){.side{top:92px}html{scroll-padding-top:96px}}
+/* Simpan berada di akhir formulir, tidak menempel di layar */
+#isi{padding-bottom:0}
+.foot{position:static;order:3;border:0;border-radius:18px;padding:16px;grid-template-columns:1fr;box-shadow:0 1px 2px rgba(20,48,77,.07)}
+.foot .btn{width:100%}
+.btn:disabled,.btn:disabled:hover{background:#dde5ec;border-color:#dde5ec;color:#51637a;filter:none;cursor:not-allowed}
+.tautan{display:block;margin:0 auto;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer}
+@media(min-width:960px){.foot{grid-column:2}}
 /* Pintu masuk dan peran */
 body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 [hidden]{display:none!important}
@@ -270,10 +277,9 @@ body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 #gPesan,#kPesan{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fdf1f0;color:var(--bad)}#gPesan.ok,#kPesan.ok{background:var(--ok-bg);color:#0b5a25}
 .tautan{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer}
 #sinyal{max-width:1148px;width:calc(100% - 32px);margin:16px auto 0;padding:10px 16px;border-radius:12px;background:#fff3d6;color:#5c4100}
-.hello #akun{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
-#keluar,#ubahTipe{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;cursor:pointer}
+#akun{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}#akunN{overflow-wrap:anywhere;min-width:0}
 body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:none}
-[data-peran=pemantau] :is(#simpan,#buang,#ulang,.jam,.photo .acts){display:none!important}
+[data-peran=pemantau] :is(#simpan,#kurang,#buang,#ulang,.jam,.photo .acts){display:none!important}
 .baru{position:absolute;top:2px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font:700 12px/19px Nunito,sans-serif;text-align:center}
 #orang{display:grid;gap:16px;max-width:820px}.orang h2{font-size:1.15rem;margin-bottom:8px}.orang h2 span{color:var(--muted)}
 .orang .line{flex-wrap:wrap}.orang .line>div:first-child{overflow-wrap:anywhere;flex:1 1 200px}.orang .g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tag{color:var(--ac)}
@@ -284,11 +290,10 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 @media(max-width:359px){.brand{padding-left:10px;padding-right:10px}.brand img{height:28px}nav .lain button{min-width:0;font-size:.8rem}nav .isian button{font-size:.8rem}}
 #kIsi{font-size:1.5rem;font-weight:700;letter-spacing:.2em;text-align:center}
 .kotak select{width:100%;min-height:46px;padding:0 10px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:inherit;font:inherit}
-[data-peran=pemilik] #ubahTipe{display:none}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='7475cf60ce'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='73f9afae78'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -324,7 +329,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 <main>
   <div class="hello">
     <svg class="leaf" viewBox="0 0 400 200" aria-hidden="true"><path fill="#2f8fd6" d="M20 40C120 10 230 70 300 190 180 190 60 130 20 40z"/><path fill="#00a733" d="M390 5C400 90 340 160 235 198 235 110 300 30 390 5z"/></svg>
-    <h1 id="salam">Halo, yuk cek alatnya</h1><p><span id="hari"></span><span id="rs"></span></p><p id="akun"><span id="akunN"></span><button type="button" id="ubahTipe">Ubah tipe akun</button><button type="button" id="keluar">Keluar</button></p>
+    <h1 id="salam">Halo, yuk cek alatnya</h1><p><span id="hari"></span><span id="rs"></span></p>
   </div>
   <section id="isi">
     <div class="side">
@@ -344,14 +349,15 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
         <div class="sh"><b>Paraf</b><button class="btn sm" id="ulang">Hapus paraf</button></div>
         <canvas id="pad" width="600" height="220" role="img" aria-label="Kotak paraf, tulis dengan jari atau mouse"></canvas>
       </div>
+    </div>
+    <div id="list"><div class="card empty">Memuat data…</div></div>
       <div class="foot">
         <div><div class="meter" aria-hidden="true"><i id="mo"></i><i id="mb"></i></div>
           <div id="cnt"></div><div id="stat" role="status"></div></div>
-        <button class="btn main" id="simpan">Simpan</button>
+        <button class="btn main" id="simpan" disabled>Simpan</button>
+        <button class="tautan" type="button" id="kurang" hidden></button>
         <button class="btn" id="buang" hidden>Batalkan perubahan</button>
       </div>
-    </div>
-    <div id="list"><div class="card empty">Memuat data…</div></div>
   </section>
 
   <section id="cetak" hidden>
@@ -382,6 +388,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
     <h2 class="big">Pengguna</h2><p class="lead">Petugas bisa mengisi dan mencetak. Pemantau hanya bisa melihat dan mengunduh PDF.</p>
     <div id="orang"></div>
   </section>
+  <p id="akun"><span id="akunN"></span><button class="btn" type="button" id="keluar">Keluar</button></p>
 </main>
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><form method="dialog"><button class="btn" value="">Batal</button><button class="btn main" id="askY" value="y"></button></form></dialog>
 <dialog id="ed" aria-labelledby="edT"><h2 id="edT"></h2><form id="edF"><div id="edI"></div><div class="end"><button class="btn" type="button" id="edX">Batal</button><button class="btn main">Simpan</button></div></form></dialog>
@@ -614,6 +621,7 @@ function progress(){
   const has=perItem()?Object.keys(s).length:s;
   $('stat').textContent=d?(has?'Ada perubahan yang belum disimpan':'Belum disimpan'):has?(perItem()?`${has} ${view==='apd'?'APD':'alat'} tersimpan`:`Tersimpan ${s.time} oleh ${s.name}`):lihat()?'Belum diisi petugas':'Belum disimpan';
   $('buang').hidden=!d;$('simpan').hidden=!!has&&!d;
+  const x=kurang();$('simpan').disabled=!!x;$('kurang').hidden=!x||$('simpan').hidden;$('kurang').textContent=x?x[0]+(x[1]?' Lihat':''):'';
 }
 $('list').addEventListener('change',e=>{
   const t=e.target,r=t.closest('[data-id]');
@@ -670,34 +678,40 @@ pad.addEventListener('pointerup',endPad);pad.addEventListener('pointercancel',en
 $('ulang').onclick=()=>{edit(d=>d.sig='');drawPad('');progress()};
 
 /* ---------- Simpan ---------- */
-function problem(){
-  const d=drafts[key()]||{},v=values(),mark=(e,m)=>{if(e){e.classList.add('miss');e.scrollIntoView({block:'center'});const i=e.querySelector('.why input,input');if(i)i.focus({preventScroll:true})}return m};
-  document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
-  if(!$('nama').value.trim()){$('nama').focus();return 'Isi nama jelas.'}
-  if(view==='defib'&&!d.img&&!(saved()||{}).photo)return mark(document.querySelector('.photo'),'Ambil foto defibrilator dulu.');
-  const bad=[...document.querySelectorAll('#list .row')].filter(r=>{
-    const m=v[r.dataset.id],un=!m.s&&(!perItem()||!!(d.v||{})[r.dataset.id]);
-    return un||(m.s==='bad'&&(view==='apd'?!(m.b||m.t||m.r)||!(m.note||'').trim():view==='alat'?!(m.f||m.c):view==='troli'?!/^\d+$/.test(String(m.n??'')):false));
-  });
-  if(bad.length){bad.forEach(r=>r.classList.add('miss'));return mark(bad[0],`${bad.length} baris belum lengkap.`+(view==='apd'?' Centang kondisinya. Jika ada masalah, pilih jenisnya dan tulis keterangan.':view==='alat'?' Centang kondisinya. Jika ada masalah, pilih jenisnya.':view==='troli'?' Centang kondisinya, dan isi jumlah untuk yang tidak sesuai.':' Centang kondisinya.'))}
-  if(perItem()&&!Object.keys(d.v||{}).length)return `Centang kondisi minimal satu ${view==='apd'?'APD':'alat'}.`;
-  if(view==='oksigen'&&!/^\d+$/.test(field(d,'l')))return mark(document.querySelector('.oks'),'Isi jumlah oksigen dalam liter.');
-  if(view==='defib'){
-    const x=document.querySelector('.extra');
-    if(![field(d,'ed1'),field(d,'ed2')].every(e=>/^\d{4}-\d\d$/.test(e)))return mark(x,'Isi bulan expired kedua baterai.');
-    if(Object.values(v).some(m=>m.s==='bad')&&!field(d,'note').trim())return mark(x,'Tulis keterangan untuk bagian yang tidak baik.');
+// Baris yang belum dijawab, atau bermasalah tetapi rinciannya belum ditulis.
+const rowKurang=m=>!m.s||(m.s==='bad'&&(view==='apd'?!(m.b||m.t||m.r)||!(m.note||'').trim():view==='alat'?!(m.f||m.c):view==='troli'?!/^\d+$/.test(String(m.n??'')):false));
+// Yang masih kurang: [pesan, elemen yang perlu diisi]. Kosong berarti boleh disimpan.
+function kurang(){
+  const d=drafts[key()]||{},v=values(),q=x=>document.querySelector(x);
+  if(!units||!stok||!tools)return ['Memuat data…'];
+  if(!$('nama').value.trim())return ['Isi nama.',$('nama')];
+  if(view==='defib'&&!d.img&&!(saved()||{}).photo)return ['Ambil foto defibrilator.',q('.photo')];
+  if(view==='oksigen'){if(!/^\d+$/.test(field(d,'l')))return ['Isi jumlah oksigen dalam liter.',q('.oks')]}
+  else{
+    const rows=[...document.querySelectorAll('#list .row')],bad=rows.filter(r=>rowKurang(v[r.dataset.id]||{}));
+    if(!rows.length)return ['Daftar masih kosong.'];
+    if(bad.length)return [`${bad.length} baris belum lengkap.`,...bad];
   }
-  if(view!=='alat'&&!strokes.length){pad.classList.add('miss');pad.scrollIntoView({block:'center'});return 'Isi paraf.'}
+  if(perItem()&&!Object.keys(d.v||{}).length)return ['Belum ada kondisi yang diubah.'];
+  if(view==='defib'){
+    if(![field(d,'ed1'),field(d,'ed2')].every(e=>/^\d{4}-\d\d$/.test(e)))return ['Isi bulan expired kedua baterai.',q('.extra')];
+    if(Object.values(v).some(m=>m.s==='bad')&&!field(d,'note').trim())return ['Tulis keterangan untuk bagian yang tidak baik.',q('.extra')];
+  }
+  if(view!=='alat'&&!strokes.length)return ['Isi paraf.',pad];
+  return null;
 }
+$('kurang').onclick=()=>{
+  const [,...e]=kurang()||[];document.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));if(!e.length)return;
+  e.forEach(x=>x.classList.add('miss'));e[0].scrollIntoView({block:'center'});
+  const i=e[0].matches('input')?e[0]:e[0].querySelector('.why input,input');if(i)i.focus({preventScroll:true});
+};
 // Dokumen bulanan digabung per tanggal, jadi isian orang lain di tanggal atau shift lain tidak tertimpa.
 async function put(ref,snap,meta,days){if(snap.exists)await ref.update({...meta,days});else await ref.set({...meta,days})}
 $('simpan').onclick=async()=>{
   if(!db||!units||!stok||!tools)return toast('Data bersama belum terhubung. Coba lagi sebentar.');
-  const p=problem();if(p)return toast(p);
+  if(kurang())return progress();
   const k=key(),d=drafts[k]||{},v=values(),dd=date.slice(8),ym=date.slice(0,7),b=d.base;
   const by={name:$('nama').value.trim(),sig:packSig(),time:nowTime(),at:Date.now()};
-  const left=perItem()?Object.values(v).filter(m=>!m.s).length:0;
-  if(left&&!await ask(`${left} ${view==='apd'?'APD':'alat'} belum dicek. Simpan yang sudah dicek saja?`,'Simpan yang sudah'))return;
   const clash=r=>ask(`Formulir ini sudah diisi ${r.name} pukul ${r.time}. Ganti dengan isian Anda?`,'Ganti isian');
   $('isi').inert=true;$('simpan').textContent='Menyimpan…';
   try{
@@ -1047,7 +1061,6 @@ g('tTipe').onchange=()=>{if(!ubahDari)ingat.simpan('tipe',g('tTipe').value);kaba
 let ubahDari='';
 function layarUbah(d){if(ubahDari)return;ubahDari=d.peran;tunggu('Ubah tipe akun',d.nama+' sekarang '+PERAN[d.peran]+'. Pilih tipe baru, minta kode, lalu masukkan kode yang diberikan pemilik.',true);g('tTipe').value=d.peran==='petugas'?'pemantau':'petugas';g('kKirim').textContent='Ubah tipe akun';g('kMinta').textContent='Minta kode';g('uBatal').hidden=false;kabarKode('')}
 g('uBatal').onclick=()=>{ingat.simpan('ubah','');location.reload()};
-g('ubahTipe').onclick=()=>{ingat.simpan('ubah','1');location.reload()};
 g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
   try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok)}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
 g('gKeluar').onclick=g('keluar').onclick=keluar;
