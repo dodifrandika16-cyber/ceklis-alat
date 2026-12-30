@@ -293,7 +293,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='73f9afae78'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='f7fb366fce'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -457,9 +457,10 @@ const PARTS=[['handle','Handle laringoskop'],['b2','Blade Mac no. 2'],['b3','Bla
 
 const DK='ceklis-harian-draf-v2';
 let drafts={},officer='';
-try{const x=JSON.parse(localStorage.getItem(DK)||'{}');drafts=x.drafts||{};officer=x.officer||''}catch(e){}
-const keep=()=>{const put=d=>localStorage.setItem(DK,JSON.stringify({drafts:d,officer}));
-  try{put(drafts)}catch(e){try{const d=clone(drafts);for(const k in d)delete d[k].img;put(d)}catch(e){}}};
+// Isian yang belum disimpan hanya ada selama halaman terbuka. Yang diingat di perangkat hanya nama petugas.
+const keep=()=>{try{localStorage.setItem(DK,JSON.stringify({officer}))}catch(e){}};
+try{officer=JSON.parse(localStorage.getItem(DK)||'{}').officer||''}catch(e){}
+keep();
 
 let tt;
 function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5500)}
