@@ -286,6 +286,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 </style>
 </head>
 <body>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='bb269e9702'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -1033,7 +1034,7 @@ const SEBAB={salah:'Kode belum cocok. Periksa lagi angkanya.',habis:'Terlalu ban
 const kabarKode=(t,ok)=>{g('kPesan').textContent=t;g('kPesan').className=ok?'ok':'';g('kPesan').hidden=!t};
 async function server(aksi,kode){const r=await fetch(KODEURL,{method:'POST',body:JSON.stringify({aksi,kode,token:await auth.currentUser.getIdToken()})});return r.json()}
 async function minta(){g('kMinta').disabled=true;kabarKode('Mengirim kode ke pemilik…',true);
-  try{const r=await server('minta');kabarKode(r.ok?'Kode sudah dikirim ke email pemilik.':SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.',r.ok)}catch(e){kabarKode('Kode belum terkirim. Periksa internet, lalu ketuk Minta kode baru.')}g('kMinta').disabled=false}
+  try{const r=await server('minta');kabarKode(r.ok?'Kode sudah dikirim ke email pemilik.':SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.',r.ok)}catch(e){kabarKode(navigator.onLine?'Kode belum terkirim. Muat ulang halaman ini, lalu ketuk Minta kode baru.':'Tidak ada internet. Sambungkan dulu, lalu ketuk Minta kode baru.')}g('kMinta').disabled=false}
 g('kMinta').onclick=minta;
 g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
   try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok)}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
