@@ -187,6 +187,7 @@ nav .done{position:absolute;top:3px;left:calc(50% + 7px);width:17px;height:17px;
 .hello>:not(.leaf){position:relative}
 .leaf{position:absolute;right:-34px;top:0;height:100%;width:170px}
 h1{font-size:1.4rem;line-height:1.2}
+.hello h1{overflow-wrap:anywhere}
 .hello p{margin-top:4px;font-size:.95rem}
 #rs{color:inherit;font-size:inherit}#rs:not(:empty)::before{content:", "}
 
@@ -322,7 +323,7 @@ body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 .tautan{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer}
 #sinyal{max-width:1148px;width:calc(100% - 32px);margin:16px auto 0;padding:10px 16px;border-radius:12px;background:#fff3d6;color:#5c4100}
 #akun{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}#akunN{overflow-wrap:anywhere;min-width:0}
-body:not([data-peran=pemilik]) :is([data-tab=pengguna],#umum),[data-peran=pemantau] [data-tab=set]{display:none}
+body:not([data-peran=pemilik]) :is([data-tab=pengguna],#umum),[data-peran=pemantau] :is([data-tab=set],nav .isian){display:none}
 body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 [data-peran=pemantau] :is(#simpan,#kurang,#buang,#ulang,.jam,.photo .acts){display:none!important}
 .baru{position:absolute;top:2px;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font:700 12px/19px Nunito,sans-serif;text-align:center}
@@ -345,7 +346,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='7c3c0b6f4a'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='19fe493272'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -358,7 +359,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
         <label class="f" id="gNamaL">Nama lengkap<input id="gNama" maxlength="60" autocomplete="name"></label>
         <label class="f">Email<input id="gEmail" type="email" required autocomplete="username" inputmode="email"></label>
         <label class="f">Kata sandi<input id="gSandi" type="password" required autocomplete="current-password"></label>
-        <label class="f" id="gTipeL">Tipe akun<select id="gTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, hanya melihat</option></select></label>
+        <label class="f" id="gTipeL">Tipe akun<select id="gTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, melihat dan mengunduh PDF</option></select></label>
         <label class="lihat"><input type="checkbox" id="gLihat">Tampilkan kata sandi</label>
         <p class="hint" id="gInfo">Minimal 8 huruf atau angka. Setelah mendaftar, mintalah kode kepada pemilik web.</p>
         <p id="gPesan" role="alert" hidden></p>
@@ -368,7 +369,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
       <button class="tautan" type="button" id="gLupa">Lupa kata sandi</button>
     </div>
     <div id="g-tunggu" hidden><h1 id="tJudul"></h1><p id="tIsi"></p>
-      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, hanya melihat</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
+      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, melihat dan mengunduh PDF</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
   </div>
 </div>
 <header>
@@ -380,7 +381,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 <main>
   <div class="hello">
     <svg class="leaf" viewBox="0 0 400 200" aria-hidden="true"><path fill="#2f8fd6" d="M20 40C120 10 230 70 300 190 180 190 60 130 20 40z"/><path fill="#00a733" d="M390 5C400 90 340 160 235 198 235 110 300 30 390 5z"/></svg>
-    <h1 id="salam">Halo, yuk cek alatnya</h1><p><span id="hari"></span><span id="rs"></span></p>
+    <h1 id="salam">Selamat datang</h1><p><span id="hari"></span><span id="rs"></span></p>
   </div>
   <section id="isi">
     <div class="side">
@@ -655,7 +656,7 @@ const clock=()=>{$('jam').textContent=nowTime()};setInterval(clock,10000);
 // Sapaan dan tanda selesai untuk hari ini.
 function greet(){
   const h=new Date().getHours(),t=today(),m=month(t.slice(0,7)),d=t.slice(8),sh=h<14?'P':h<21?'S':'M';
-  $('salam').textContent=`Selamat ${h<11?'pagi':h<15?'siang':h<18?'sore':'malam'}`+(lihat()?'':', yuk cek alatnya');
+  $('salam').textContent=`Selamat ${h<11?'pagi':h<18?'siang':'malam'}`+(window.namaAkun?', '+namaAkun:'');
   $('hari').textContent=longDate(t);
   const ok={apd:!!units&&units.length>0&&units.every(u=>((m.apd[t.slice(0,7)+'~'+u.id]||{}).days||{})[d]),troli:!!(((m.troli[sheetStart(t)]||{}).days||{})[d]||{})[sh],defib:!!m.defib[t],oksigen:!!(((m.oksigen[t.slice(0,7)]||{}).days||{})[d]||{})[sh],alat:!!tools&&tools.length>0&&tools.every(u=>((m.alat[t.slice(0,7)+'~'+u.id]||{}).days||{})[d])};
   for(const k in ok){const b=document.querySelector(`[data-tab=${k}]`);b.querySelector('.done').hidden=!ok[k];b.title=ok[k]?'Sudah diisi hari ini':''}
@@ -1161,6 +1162,7 @@ $('logo').onchange=async e=>{
 
 /* ---------- Navigasi ---------- */
 function tab(t){
+  if(lihat()&&t!=='profil')t='cetak'; // pemantau hanya punya Cetak dan Profil
   view=t;document.body.dataset.v=t;const isi=FORMS.includes(t);
   $('isi').hidden=!isi;$('cetak').hidden=t!=='cetak';$('set').hidden=t!=='set';$('pengguna').hidden=t!=='pengguna';$('profil').hidden=t!=='profil';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -1178,6 +1180,7 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({view,date,shift,bulan:$('bulan').value})
 function start(d){d=d||{};if(d.date)date=d.date;if(d.shift)shift=d.shift;$('bulan').value=d.bulan||today().slice(0,7);tab(d.view||'apd');connect().catch(dead)}
 window.tanya=ask;window.kabar=toast;window.adaDraf=()=>Object.keys(drafts).length>0;
 window.mulaiApp=(akun,peran)=>{
+  window.namaAkun=akun.nama;
   if(!officer&&peran!=='pemantau')officer=akun.nama;
   if(peran==='pemantau'){drafts={};officer='';for(const i of ['list','nama','kunci','pad'])$(i).inert=true}
   start();
