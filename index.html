@@ -187,6 +187,7 @@ nav .done{position:absolute;top:3px;left:calc(50% + 7px);width:17px;height:17px;
 .hello>:not(.leaf){position:relative}
 .leaf{position:absolute;right:-34px;top:0;height:100%;width:170px}
 h1{font-size:1.4rem;line-height:1.2}
+.segar{display:block;flex:none;padding:0;border:0;background:none;border-radius:8px;cursor:pointer}
 .hello h1{overflow-wrap:anywhere}
 .hello p{margin-top:4px;font-size:.95rem}
 #rs{color:inherit;font-size:inherit}#rs:not(:empty)::before{content:", "}
@@ -346,11 +347,11 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='34405f73d4'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='681ee64886'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
-    <img src="logo.png" alt="Mayapada Hospital, Experience Better Care" width="839" height="259">
+    <button class="segar" type="button" aria-label="Mayapada Hospital, muat ulang halaman"><img src="logo.png" alt="" width="839" height="259"></button>
     <div id="g-muat"><p class="hint">Memuat…</p></div>
     <div id="g-masuk" hidden>
       <h1 id="gJudul">Masuk</h1>
@@ -359,7 +360,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
         <label class="f" id="gNamaL">Nama lengkap<input id="gNama" maxlength="60" autocomplete="name"></label>
         <label class="f">Email<input id="gEmail" type="email" required autocomplete="username" inputmode="email"></label>
         <label class="f">Kata sandi<input id="gSandi" type="password" required autocomplete="current-password"></label>
-        <label class="f" id="gTipeL">Tipe akun<select id="gTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, melihat dan mengunduh PDF</option></select></label>
+        <label class="f" id="gTipeL">Tipe akun<select id="gTipe"><option value="petugas">Petugas</option><option value="pemantau">Pemantau</option></select></label>
         <label class="lihat"><input type="checkbox" id="gLihat">Tampilkan kata sandi</label>
         <p class="hint" id="gInfo">Minimal 8 huruf atau angka. Setelah mendaftar, mintalah kode kepada pemilik web.</p>
         <p id="gPesan" role="alert" hidden></p>
@@ -369,11 +370,11 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
       <button class="tautan" type="button" id="gLupa">Lupa kata sandi</button>
     </div>
     <div id="g-tunggu" hidden><h1 id="tJudul"></h1><p id="tIsi"></p>
-      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, melihat dan mengunduh PDF</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
+      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas</option><option value="pemantau">Pemantau</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
   </div>
 </div>
 <header>
-  <div class="brand"><img src="logo.png" alt="Mayapada Hospital, Experience Better Care" width="839" height="259">
+  <div class="brand"><button class="segar" type="button" aria-label="Mayapada Hospital, muat ulang halaman"><img src="logo.png" alt="" width="839" height="259"></button>
     <nav aria-label="Menu utama"><div class="isian"><button data-tab="apd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4c0 2-3 2-3 5v9h14v-9c0-3-3-3-3-5V3M8 6c2 3 6 3 8 0M9 14h6"/></svg><span>APD</span><i class="done" hidden>✓</i></button><button data-tab="troli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM4 9h16M4 12.5h16M10.500 7h3M7 16v2M17 16v2"/><circle cx="7" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></svg><span>Troli</span><i class="done" hidden>✓</i></button><button data-tab="defib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21 8.700C21 12 19 15.500 12 20zM6.500 11.500H10l1.500-3 2 5 1.300-2h2.700"/></svg><span>Defib</span><i class="done" hidden>✓</i></button><button data-tab="oksigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10a4 4 0 0 1 8 0v11H8zM10.500 6V4h3v2M13.500 4H18M8 14h8"/></svg><span>Oksigen</span><i class="done" hidden>✓</i></button><button data-tab="alat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15M8 21l4-3 4 3M8 3h8M8 3v2M16 3v2M14.500 7h3v5h-3z"/></svg><span>Alat</span><i class="done" hidden>✓</i></button></div><div class="lain"><button data-tab="cetak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span>Cetak</span></button><button data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg><span>Daftar</span></button><button data-tab="pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg><span>Pengguna</span><i class="baru" hidden></i></button><button data-tab="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.200 18.800c.9-2.600 3-4 5.800-4s4.900 1.400 5.800 4"/></svg><span>Profil</span></button></div></nav></div>
 </header>
 <div id="net" role="status" hidden></div>
@@ -1234,6 +1235,9 @@ async function buka(lama){
 }
 g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
   try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok);if(r.ok)return buka('')}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
+for(const b of document.querySelectorAll('.segar'))b.onclick=async()=>{
+  if(jalan&&adaDraf()&&!await tanya('Muat ulang halaman? Isian yang belum disimpan akan hilang.','Muat ulang'))return;
+  location.reload()};
 g('gKeluar').onclick=g('keluar').onclick=keluar;
 function tunggu(judul,isi,pakaiKode){g('tKode').hidden=!pakaiKode;g('tJudul').textContent=judul;g('tIsi').textContent=isi;layar('tunggu')}
 async function akun(u,s){
