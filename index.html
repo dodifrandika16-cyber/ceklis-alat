@@ -258,7 +258,6 @@ nav .isian,nav .lain{display:flex}
 header{position:sticky;top:0;z-index:5}
 html{scroll-padding-top:150px}
 @media(min-width:900px){.side{top:92px}html{scroll-padding-top:96px}}
-#pasang{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1148px;width:calc(100% - 32px);margin:16px auto 0}#pasang[hidden]{display:none}#pasang p{color:var(--muted);font-size:.95rem}
 /* Pintu masuk dan peran */
 body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 [hidden]{display:none!important}
@@ -268,7 +267,7 @@ body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 .kotak h1{margin-bottom:4px}.kotak .f{margin-top:14px}.kotak .btn{width:100%;margin-top:14px}
 .kotak .hint{color:var(--muted)}#tIsi{margin-top:8px}
 .lihat{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.lihat input{width:22px;height:22px;min-height:0;margin:0}
-#gPesan{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fdf1f0;color:var(--bad)}#gPesan.ok{background:var(--ok-bg);color:#0b5a25}
+#gPesan,#kPesan{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fdf1f0;color:var(--bad)}#gPesan.ok,#kPesan.ok{background:var(--ok-bg);color:#0b5a25}
 .tautan{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer}
 #sinyal{max-width:1148px;width:calc(100% - 32px);margin:16px auto 0;padding:10px 16px;border-radius:12px;background:#fff3d6;color:#5c4100}
 .hello #akun{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
@@ -281,9 +280,9 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 @media(max-width:959px){nav .lain button{min-width:52px;padding:4px 3px}.brand img{height:34px}}
 @media(min-width:960px){.baru{position:static}nav button{padding:0 11px}}
 .orang .line .g{flex:0 1 auto;flex-wrap:wrap}.orang .tag{margin:0}
-main>#pasang{width:100%;max-width:none;margin:0 0 16px}
 @media(min-width:960px) and (max-width:1099px){nav button{padding:0 7px;gap:5px;font-size:.92rem}.brand img{height:40px}}
 @media(max-width:359px){.brand{padding-left:10px;padding-right:10px}.brand img{height:28px}nav .lain button{min-width:0;font-size:.8rem}nav .isian button{font-size:.8rem}}
+#kIsi{font-size:1.5rem;font-weight:700;letter-spacing:.2em;text-align:center}
 </style>
 </head>
 <body>
@@ -300,14 +299,15 @@ main>#pasang{width:100%;max-width:none;margin:0 0 16px}
         <label class="f">Email<input id="gEmail" type="email" required autocomplete="username" inputmode="email"></label>
         <label class="f">Kata sandi<input id="gSandi" type="password" required autocomplete="current-password"></label>
         <label class="lihat"><input type="checkbox" id="gLihat">Tampilkan kata sandi</label>
-        <p class="hint" id="gInfo">Minimal 8 huruf atau angka. Setelah mendaftar, tunggu disetujui pemilik.</p>
+        <p class="hint" id="gInfo">Minimal 8 huruf atau angka. Setelah mendaftar, mintalah kode kepada pemilik web.</p>
         <p id="gPesan" role="alert" hidden></p>
         <button class="btn main" id="gKirim">Masuk</button>
       </form>
       <button class="btn" type="button" id="gGanti"></button>
       <button class="tautan" type="button" id="gLupa">Lupa kata sandi</button>
     </div>
-    <div id="g-tunggu" hidden><h1 id="tJudul"></h1><p id="tIsi"></p><button class="btn" type="button" id="gKeluar">Keluar</button></div>
+    <div id="g-tunggu" hidden><h1 id="tJudul"></h1><p id="tIsi"></p>
+      <form id="tKode" hidden><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
   </div>
 </div>
 <header>
@@ -317,7 +317,6 @@ main>#pasang{width:100%;max-width:none;margin:0 0 16px}
 <div id="net" role="status" hidden></div>
 <div id="sinyal" role="status" hidden></div>
 <main>
-<div id="pasang" class="card" hidden><div><b id="pasT">Menyiapkan mode tanpa internet…</b><p id="pasP">Biarkan halaman ini terbuka sebentar.</p></div><button class="btn main" id="pasB" hidden>Pasang di HP</button></div>
   <div class="hello">
     <svg class="leaf" viewBox="0 0 400 200" aria-hidden="true"><path fill="#2f8fd6" d="M20 40C120 10 230 70 300 190 180 190 60 130 20 40z"/><path fill="#00a733" d="M390 5C400 90 340 160 235 198 235 110 300 30 390 5z"/></svg>
     <h1 id="salam">Halo, yuk cek alatnya</h1><p><span id="hari"></span><span id="rs"></span></p><p id="akun"><span id="akunN"></span><button type="button" id="keluar">Keluar</button></p>
@@ -384,29 +383,26 @@ main>#pasang{width:100%;max-width:none;margin:0 0 16px}
 <div id="toast" role="alert" hidden></div>
 <script src="firebase.js"></script>
 <script>const FBCFG={"apiKey": "AIzaSyBviBYIEyc4xXE4GHyTHD-wB8ZflLiBePc", "authDomain": "ceklis-cathlab.firebaseapp.com", "projectId": "ceklis-cathlab", "appId": "1:323167228971:web:8352fb6f5b15e910fb066e"};
-// Data bersama lewat Firebase. Isian disimpan dulu di HP, lalu dikirim saat ada internet.
+const KODEURL="";
+// Data bersama lewat Firebase. Perlu internet.
 (()=>{
 const fb=firebase.initializeApp(FBCFG),auth=fb.auth(),fs=fb.firestore();auth.languageCode='id';
 fs.settings({ignoreUndefinedProperties:true,merge:true});
 
-const siap=fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
-let tunda=0,sebelum=false;const g=i=>document.getElementById(i);
-function sinyal(){const m=!navigator.onLine?'Tanpa internet. Isian disimpan di HP ini dan terkirim otomatis saat internet kembali.':tunda||sebelum?'Mengirim isian ke data bersama…':'';g('sinyal').textContent=m;g('sinyal').hidden=!m}
+const siap=Promise.resolve();
+const g=i=>document.getElementById(i);
+function sinyal(){const m=navigator.onLine?'':'Tidak ada internet. Sambungkan dulu supaya isian bisa disimpan.';g('sinyal').textContent=m;g('sinyal').hidden=!m}
 addEventListener('online',sinyal);addEventListener('offline',sinyal);
-// Firebase baru menjawab setelah server menerima. Tanpa internet, simpanan di HP sudah cukup untuk lanjut.
-function kirim(p){
-  tunda++;const t=setTimeout(sinyal,3000);
-  const q=p.then(()=>{},e=>{if(lewat)g('toast').textContent='Isian terakhir ditolak server. Muat ulang halaman, lalu periksa lagi.',g('toast').hidden=false;throw e}).finally(()=>{tunda--;clearTimeout(t);sinyal()});
-  let lewat=false;q.catch(()=>{});
-  return Promise.race([q,new Promise(r=>setTimeout(()=>{lewat=true;r()},navigator.onLine?5000:150))]);
-}
+const putus=()=>Object.assign(Error('putus'),{code:'unavailable'});
+// Tersimpan berarti sudah diterima server.
+const batas=(p,ms)=>{let t;p.catch(()=>{});return Promise.race([p,new Promise((_,no)=>t=setTimeout(()=>no(putus()),ms))]).finally(()=>clearTimeout(t))};
+const kirim=f=>navigator.onLine?batas(f(),20000).then(()=>{}):Promise.reject(putus());
 const bungkus=(s,c)=>({id:s.id,exists:s.exists,data:()=>s.data(),docs:s.docs,size:s.size,empty:s.empty,metadata:{fromCache:c,hasPendingWrites:s.metadata.hasPendingWrites}});
-// Data dari simpanan HP dianggap siap bila server tidak menjawab dalam beberapa detik.
-function pantau(ref,n,err){let t;const off=ref.onSnapshot({includeMetadataChanges:true},s=>{clearTimeout(t);n(bungkus(s,s.metadata.fromCache));if(s.metadata.fromCache)t=setTimeout(()=>n(bungkus(s,false)),navigator.onLine?6000:300)},err);return()=>{clearTimeout(t);off()}}
-const ambil=r=>navigator.onLine?r.get().catch(e=>{if(e.code==='unavailable')return {exists:false,data:()=>undefined};throw e}):r.get({source:'cache'}).catch(()=>({exists:false,data:()=>undefined}));
+const pantau=(ref,n,err)=>ref.onSnapshot({includeMetadataChanges:true},s=>n(bungkus(s,s.metadata.fromCache)),err);
+const ambil=r=>navigator.onLine?batas(r.get({source:'server'}),20000):Promise.reject(putus());
 // Selalu digabung, supaya isian dari HP lain di dokumen yang sama tidak tertimpa.
-const doc=p=>{const r=fs.doc(p);return {id:r.id,get:()=>ambil(r),set:v=>kirim(r.set(v,{merge:true})),update:v=>kirim(r.set(v,{merge:true})),delete:()=>kirim(r.delete()),onSnapshot:(n,e)=>pantau(r,n,e)}};
-const col=q=>({where:(...a)=>col(q.where(...a)),add:v=>kirim(q.doc().set(v)),onSnapshot:(n,e)=>pantau(q,n,e)});
+const doc=p=>{const r=fs.doc(p);return {id:r.id,get:()=>ambil(r),set:v=>kirim(()=>r.set(v,{merge:true})),update:v=>kirim(()=>r.set(v,{merge:true})),delete:()=>kirim(()=>r.delete()),onSnapshot:(n,e)=>pantau(r,n,e)}};
+const col=q=>({where:(...a)=>col(q.where(...a)),add:v=>kirim(()=>q.doc().set(v)),onSnapshot:(n,e)=>pantau(q,n,e)});
 const save=async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 const baca=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 async function kecil(u){ // satu catatan paling besar 1 MB
@@ -414,15 +410,14 @@ async function kecil(u){ // satu catatan paling besar 1 MB
   for(let k=1;u.length>650000&&k>.1;){k*=.8;const c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);u=c.toDataURL(jenis,.75)}
   return u;
 }
-const assets={upload:async b=>{const u=await kecil(await baca(b)),r=fs.collection('foto').doc();await kirim(r.set({u,oleh:auth.currentUser.uid,at:Date.now()}));return {id:r.id}},delete:i=>kirim(fs.doc('foto/'+i).delete())};
+const assets={upload:async b=>{const u=await kecil(await baca(b)),r=fs.collection('foto').doc();await kirim(()=>r.set({u,oleh:auth.currentUser.uid,at:Date.now()}));return {id:r.id}},delete:i=>kirim(()=>fs.doc('foto/'+i).delete())};
 const api={db:{doc,collection:c=>col(fs.collection(c))},downloads:{save},assets};
 window.claude={use:async n=>{await siap;return api[n]||null}};
 const foto=new Map();
-window.lokal={auth,fs,siap,tunda:()=>tunda>0||!navigator.onLine,
+window.lokal={auth,fs,siap,
   foto:id=>{if(!foto.has(id))foto.set(id,ambil(fs.doc('foto/'+id)).then(s=>s.exists?s.data().u:'').catch(()=>'').then(u=>{if(!u)setTimeout(()=>foto.delete(id),15000);return u}));return foto.get(id)},
-  sisa:()=>{const t=setTimeout(()=>{sebelum=true;sinyal()},4000);fs.waitForPendingWrites().then(()=>{clearTimeout(t);sebelum=false;sinyal()},()=>{});sinyal()},
-  terkirim:()=>Promise.race([fs.waitForPendingWrites().then(()=>true),new Promise(r=>setTimeout(()=>r(false),3000))]),
-  hapusSimpanan:async()=>{try{await fs.terminate();await fs.clearPersistence()}catch(e){}try{localStorage.removeItem('ceklis-harian-draf-v2')}catch(e){}}};
+  bersih:()=>{try{localStorage.removeItem('ceklis-harian-draf-v2')}catch(e){}}};
+sinyal();
 })();
 </script>
 <script>
@@ -733,7 +728,7 @@ $('simpan').onclick=async()=>{
       if(old&&old!==photo)assets.delete(old).catch(()=>{});
     }
     officer=by.name;delete drafts[k];keep();
-    toast(lokal.tunda()?'Tersimpan di HP ini. Terkirim otomatis saat ada internet.':'Tersimpan. Bisa dilihat dan dicetak dari perangkat lain.');
+    toast('Tersimpan. Bisa dilihat dan dicetak dari perangkat lain.');
   }catch(e){fail(e)}
   finally{$('isi').inert=false;$('simpan').textContent='Simpan';render()}
 };
@@ -1030,28 +1025,36 @@ g('gForm').onsubmit=async e=>{e.preventDefault();const b=g('gKirim'),em=g('gEmai
 g('gLupa').onclick=async()=>{const em=g('gEmail').value.trim();if(!em)return pesan('Tulis email Anda di atas, lalu ketuk Lupa kata sandi lagi.');
   try{await auth.sendPasswordResetEmail(em)}catch(x){if(x.code!=='auth/user-not-found')return pesan(salah(x))}pesan('Jika email itu terdaftar, tautan untuk mengganti kata sandi sudah dikirim. Periksa juga folder Spam.',true)};
 async function keluar(){
-  if(jalan){if(!await tanya('Keluar dari akun? Draf yang belum disimpan di HP ini akan dihapus.','Keluar'))return;
-    if(!await lokal.terkirim()&&!await tanya('Ada isian yang belum terkirim karena internet. Jika keluar sekarang, isian itu hilang.','Tetap keluar'))return}
-  if(berhenti)berhenti();await auth.signOut();await lokal.hapusSimpanan();location.reload();
+  if(jalan){if(!await tanya('Keluar dari akun? Isian yang belum disimpan akan dihapus.','Keluar'))return}
+  if(berhenti)berhenti();await auth.signOut();lokal.bersih();location.reload();
 }
+// Kode dibuat dan diperiksa di server. Halaman ini hanya meneruskan.
+const SEBAB={salah:'Kode belum cocok. Periksa lagi angkanya.',habis:'Terlalu banyak kode salah. Ketuk Minta kode baru.',tunggu:'Kode baru saja dikirim ke pemilik. Tunggu 2 menit sebelum meminta lagi.',batas:'Permintaan kode sudah terlalu sering. Hubungi pemilik.',belum:'Kode belum dibuat. Ketuk Minta kode baru.',status:'Status akun ini sudah berubah. Muat ulang halaman.'};
+const kabarKode=(t,ok)=>{g('kPesan').textContent=t;g('kPesan').className=ok?'ok':'';g('kPesan').hidden=!t};
+async function server(aksi,kode){const r=await fetch(KODEURL,{method:'POST',body:JSON.stringify({aksi,kode,token:await auth.currentUser.getIdToken()})});return r.json()}
+async function minta(){g('kMinta').disabled=true;kabarKode('Mengirim kode ke pemilik…',true);
+  try{const r=await server('minta');kabarKode(r.ok?'Kode sudah dikirim ke email pemilik.':SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.',r.ok)}catch(e){kabarKode('Kode belum terkirim. Periksa internet, lalu ketuk Minta kode baru.')}g('kMinta').disabled=false}
+g('kMinta').onclick=minta;
+g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
+  try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok)}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
 g('gKeluar').onclick=g('keluar').onclick=keluar;
-function tunggu(judul,isi){g('tJudul').textContent=judul;g('tIsi').textContent=isi;layar('tunggu')}
+function tunggu(judul,isi,pakaiKode){g('tKode').hidden=!pakaiKode;g('tJudul').textContent=judul;g('tIsi').textContent=isi;layar('tunggu')}
 async function akun(u,s){
   if(!s.exists){
-    if(s.metadata.fromCache)return navigator.onLine?layar('muat'):tunggu('Belum ada internet','Akun ini perlu internet untuk dibuka pertama kali di HP ini.');
+    if(s.metadata.fromCache)return navigator.onLine?layar('muat'):tunggu('Belum ada internet','Sambungkan internet, lalu halaman ini terbuka sendiri.');
     if(membuat)return;membuat=true;
-    try{await fs.doc('users/'+u.uid).set({nama:(namaBaru||u.email.split('@')[0]).slice(0,60),email:u.email,status:'menunggu',peran:'',at:firebase.firestore.FieldValue.serverTimestamp()})}
+    try{await fs.doc('users/'+u.uid).set({nama:(namaBaru||u.email.split('@')[0]).slice(0,60),email:u.email,status:'menunggu',peran:'',at:firebase.firestore.FieldValue.serverTimestamp()});minta()}
     catch(e){tunggu('Pendaftaran belum terkirim','Periksa internet, lalu muat ulang halaman ini.')}
     membuat=false;return}
   const d=s.data();
   if(d.status==='aktif'&&PERAN[d.peran]){
     if(jalan&&jalan!==d.peran)return location.reload();
     if(jalan)return;
-    jalan=d.peran;body.dataset.peran=jalan;g('akunN').textContent=d.nama+', '+PERAN[jalan];layar('');lokal.sisa();
+    jalan=d.peran;body.dataset.peran=jalan;g('akunN').textContent=d.nama+', '+PERAN[jalan];layar('');
     mulaiApp(d,jalan);if(jalan==='pemilik')pengguna(u.uid);return}
-  if(jalan){await lokal.hapusSimpanan();return location.reload()}
+  if(jalan){lokal.bersih();return location.reload()}
   if(d.status==='ditolak')tunggu('Akses tidak diberikan','Pemilik belum mengizinkan akun '+d.email+' membuka ceklis ini. Hubungi pemilik jika ini keliru.');
-  else tunggu('Menunggu persetujuan pemilik','Pendaftaran '+d.nama+' ('+d.email+') sudah masuk. Halaman ini terbuka sendiri begitu disetujui.');
+  else {if(!g('tKode').hidden&&!g('g-tunggu').hidden)return;tunggu('Masukkan kode dari pemilik','Kode untuk '+d.nama+' ('+d.email+') dikirim ke pemilik web. Mintalah kodenya kepada pemilik.',true)}
 }
 layar('muat');mode(false);
 lokal.siap.then(()=>auth.onAuthStateChanged(u=>{
@@ -1084,20 +1087,9 @@ g('orang').onclick=async e=>{const b=e.target.closest('[data-u]');if(!b)return;c
 })();
 </script>
 <script>
-// Sekali dibuka dengan internet, halaman disimpan di HP dan bisa dibuka lagi tanpa internet.
-(()=>{
-const g=i=>document.getElementById(i),app=matchMedia('(display-mode: standalone)').matches;let ev=null,siap=false;
-if(!('serviceWorker' in navigator))return;
-const draw=()=>{if(app)return;let tutup=false;try{tutup=!!localStorage.getItem('ceklis-siap')}catch(e){}
-  if(siap&&tutup&&!ev){g('pasang').hidden=true;return}
-  g('pasang').hidden=false;g('pasB').hidden=!(siap&&ev);
-  if(siap){g('pasT').textContent='Siap dipakai tanpa internet';g('pasP').textContent=ev?'Pasang supaya muncul sebagai ikon di layar HP.':'Supaya mudah dibuka, ketuk titik tiga di Chrome, lalu pilih Tambahkan ke layar utama.'}};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;draw()});
-addEventListener('appinstalled',()=>{ev=null;g('pasang').hidden=true});
-g('pasB').onclick=async()=>{const e=ev;ev=null;e.prompt();await e.userChoice;try{localStorage.setItem('ceklis-siap','1')}catch(x){}draw()};
-draw();
-navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{siap=true;draw()}).catch(()=>{g('pasT').textContent='Mode tanpa internet belum siap';g('pasP').textContent='Buka lagi tautan ini di Chrome dengan internet aktif.'});
-})();
+// Hapus sisa mode tanpa internet dari versi lama.
+if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(a=>a.forEach(r=>r.unregister())).catch(()=>{});
+if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.delete(x))).catch(()=>{});
 </script>
 </body>
 </html>
