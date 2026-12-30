@@ -302,11 +302,12 @@ html{scroll-padding-top:150px}
 .lpA h2{margin:0}.lpA p{margin:0;min-height:1.4em;color:var(--muted);font-size:.92rem}
 .lpB{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.lpB .btn{flex:1}
 #lpH{overflow:auto;padding:12px;background:#dfe7ef;overscroll-behavior:contain}
-.lembar{width:100%;aspect-ratio:297/210;margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(20,48,77,.2)}
+.lembar{width:var(--z,100%);aspect-ratio:297/210;margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(20,48,77,.2)}
 .lembar canvas{display:block;width:100%;height:auto}
 .lembar.memuat{background:linear-gradient(90deg,#fff 35%,#eef3f8 50%,#fff 65%) 0/300% 100%;animation:kilau 1.3s linear infinite}
-.besar .lembar{width:240%}.gagal{padding:32px 16px;text-align:center}
-@media(min-width:800px){#lihatPdf{height:calc(100vh - 40px);border-radius:20px}.besar .lembar{width:160%}.lpB{justify-content:flex-end}.lpB .btn{flex:none}}
+.zum{display:flex;align-items:center;gap:4px;flex:none}.zum .btn{width:44px;padding:0;font-size:1.35rem;line-height:1}.zum output{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.gagal{padding:32px 16px;text-align:center}
+@media(min-width:800px){#lihatPdf{height:calc(100vh - 40px);border-radius:20px}.lpB{justify-content:flex-end}.lpB .btn{flex:none}}
 @media(prefers-reduced-motion:reduce){.lembar.memuat{animation:none}}
 /* Pintu masuk dan peran */
 body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
@@ -337,7 +338,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3c656dca8c'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3b15f9f767'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -438,7 +439,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><form method="dialog"><button class="btn" value="">Batal</button><button class="btn main" id="askY" value="y"></button></form></dialog>
 <dialog id="ed" aria-labelledby="edT"><h2 id="edT"></h2><form id="edF"><div id="edI"></div><div class="end"><button class="btn" type="button" id="edX">Batal</button><button class="btn main">Simpan</button></div></form></dialog>
 <dialog id="lihatPdf" aria-labelledby="lpJ">
-  <div class="lpA"><div><h2 id="lpJ">Pratinjau PDF</h2><p id="lpN" role="status"></p></div><button class="btn sm" id="lpZ" aria-pressed="false">Perbesar</button></div>
+  <div class="lpA"><div><h2 id="lpJ">Pratinjau PDF</h2><p id="lpN" role="status"></p></div><div class="zum" role="group" aria-label="Ukuran tampilan"><button class="btn sm" id="lpK" aria-label="Perkecil">−</button><output id="lpS">100%</output><button class="btn sm" id="lpT" aria-label="Perbesar">+</button></div></div>
   <div id="lpH" tabindex="0" role="group" aria-label="Halaman PDF"></div>
   <div class="lpB"><button class="btn" id="lpX">Tutup</button><button class="btn main dl" id="lpU">Unduh PDF</button></div>
 </dialog>
@@ -1015,7 +1016,7 @@ async function makePdf(name,pages,orientation='landscape'){
 let penampil=null,giliran=0,berkas=null;
 const pdfLib=()=>penampil??=import(new URL('pdf.js',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.js',location.href).href;return m}).catch(e=>{penampil=null;throw e});
 async function pratinjau(nama,blob,n){
-  const g=++giliran,H=$('lpH'),W=$('lpN');berkas={nama,blob};perbesar(false);
+  const g=++giliran,H=$('lpH'),W=$('lpN');berkas={nama,blob};zoom(100);
   H.innerHTML=[...Array(n)].map((_,i)=>`<div class="lembar memuat" role="img" aria-label="Halaman ${i+1} dari ${n}"></div>`).join('');W.textContent='Menyiapkan pratinjau…';
   $('lihatPdf').showModal();H.scrollTop=0;let p=null;
   try{
@@ -1023,7 +1024,7 @@ async function pratinjau(nama,blob,n){
     p=await L.getDocument({data:await blob.arrayBuffer(),standardFontDataUrl:new URL('./',location.href).href,isEvalSupported:false}).promise;
     for(let i=1;i<=n;i++){
       if(g!==giliran)return;
-      const s=await p.getPage(i),u=s.getViewport({scale:1}),v=s.getViewport({scale:Math.min(1700,Math.max(1400,H.clientWidth*(devicePixelRatio||1)))/u.width}),c=document.createElement('canvas');
+      const s=await p.getPage(i),u=s.getViewport({scale:1}),v=s.getViewport({scale:(n>6?1500:2200)/u.width}),c=document.createElement('canvas');
       c.width=Math.round(v.width);c.height=Math.round(v.height);
       const e=H.children[i-1];e.style.aspectRatio=c.width+'/'+c.height;
       await s.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(g!==giliran)return;
@@ -1032,8 +1033,15 @@ async function pratinjau(nama,blob,n){
   }catch(e){if(g===giliran){console.warn(e);H.innerHTML='<p class="gagal">Pratinjau tidak bisa ditampilkan. PDF tetap bisa diunduh.</p>';W.textContent=''}}
   finally{if(p)p.destroy()}
 }
-function perbesar(v){$('lpH').classList.toggle('besar',v);$('lpZ').textContent=v?'Perkecil':'Perbesar';$('lpZ').setAttribute('aria-pressed',v)}
-$('lpZ').onclick=()=>perbesar(!$('lpH').classList.contains('besar'));
+let zum=100;
+// Bagian yang sedang dilihat tetap di tengah saat ukuran diganti.
+function zoom(v){
+  const H=$('lpH'),x=(H.scrollLeft+H.clientWidth/2)/H.scrollWidth,y=(H.scrollTop+H.clientHeight/2)/H.scrollHeight;
+  zum=Math.min(300,Math.max(100,v));H.style.setProperty('--z',zum+'%');$('lpS').textContent=zum+'%';$('lpK').disabled=zum===100;$('lpT').disabled=zum===300;
+  H.scrollLeft=x*H.scrollWidth-H.clientWidth/2;H.scrollTop=y*H.scrollHeight-H.clientHeight/2;
+}
+$('lpK').onclick=()=>zoom(zum-25);
+$('lpT').onclick=()=>zoom(zum+25);
 $('lpX').onclick=()=>$('lihatPdf').close();
 $('lpU').onclick=()=>berkas&&saveFile(berkas.nama,berkas.blob);
 $('lihatPdf').addEventListener('close',()=>{giliran++;berkas=null;$('lpH').innerHTML=''});
