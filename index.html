@@ -258,6 +258,7 @@ nav .isian,nav .lain{display:flex}
 header{position:sticky;top:0;z-index:5}
 html{scroll-padding-top:150px}
 @media(min-width:900px){.side{top:92px}html{scroll-padding-top:96px}}
+#hapusIsi{color:var(--bad)}
 /* Simpan berada di akhir formulir, tidak menempel di layar */
 #isi{padding-bottom:0}
 .foot{position:static;order:3;border:0;border-radius:18px;padding:16px;grid-template-columns:1fr;box-shadow:0 1px 2px rgba(20,48,77,.07)}
@@ -293,7 +294,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='f7fb366fce'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='54750b2f00'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -357,6 +358,7 @@ body:not([data-peran=pemilik]) :is([data-tab=set],[data-tab=pengguna]){display:n
         <button class="btn main" id="simpan" disabled>Simpan</button>
         <button class="tautan" type="button" id="kurang" hidden></button>
         <button class="btn" id="buang" hidden>Batalkan perubahan</button>
+        <button class="btn" id="hapusIsi" hidden>Hapus isian ini</button>
       </div>
   </section>
 
@@ -423,7 +425,7 @@ async function kecil(u){ // satu catatan paling besar 1 MB
   return u;
 }
 const assets={upload:async b=>{const u=await kecil(await baca(b)),r=fs.collection('foto').doc();await kirim(()=>r.set({u,oleh:auth.currentUser.uid,at:Date.now()}));return {id:r.id}},delete:i=>kirim(()=>fs.doc('foto/'+i).delete())};
-const api={db:{doc,collection:c=>col(fs.collection(c))},downloads:{save},assets};
+const api={db:{doc,kosong:()=>firebase.firestore.FieldValue.delete(),collection:c=>col(fs.collection(c))},downloads:{save},assets};
 window.claude={use:async n=>{await siap;return api[n]||null}};
 const foto=new Map();
 window.lokal={auth,fs,siap,
@@ -494,7 +496,7 @@ function month(ym){
   months.set(ym,m);
   for(const c of FORMS)m.off.push(db.collection(c).where('ym','==',ym).onSnapshot(s=>{
     online(s);if(s.empty&&s.metadata.fromCache)return;
-    m[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));m.ready[c]=!s.metadata.fromCache;render();
+    m[c]=Object.fromEntries(s.docs.filter(d=>!d.data().hapus).map(d=>[d.id,d.data()]));m.ready[c]=!s.metadata.fromCache;render();
   },dead));
   if(months.size>4){const [k,o]=months.entries().next().value;o.off.forEach(f=>f());months.delete(k)}
   return m;
@@ -542,14 +544,20 @@ function lastBatt(){
   return all||{};
 }
 const field=(d,k)=>{const s=view==='defib'||view==='oksigen'?saved():null;return d[k]!==undefined?d[k]:s?s[k]??'':(k==='ed1'||k==='ed2')?lastBatt()[k]||'':''};
+// Isian milik akun yang sedang masuk. Isian lama tanpa penanda akun dicocokkan lewat nama.
+const akunId=()=>lokal.auth.currentUser.uid,milikku=r=>r.oleh?r.oleh===akunId():r.name===officer;
+const bolehHapus=r=>document.body.dataset.peran==='pemilik'||(document.body.dataset.peran==='petugas'&&milikku(r));
 function edit(f){
   if(lihat())return;
-  const k=key(),s=saved();
+  const k=key(),s=saved();let ganti=false;
   if(!drafts[k]){
     const at=!ready()?null:perItem()?Object.fromEntries(Object.entries(s).map(([u,r])=>[u,r.at])):s?s.at:0;
     drafts[k]={base:at,v:{}};
+    // Mengubah isian orang lain: nama menjadi yang mengubah, dan parafnya harus dibuat baru.
+    if(!perItem()&&s&&!milikku(s)){ganti=true;Object.assign(drafts[k],{name:officer,sig:''})}
   }
   f(drafts[k]);keep();
+  if(ganti){if(!drafts[k].sig)drawPad('');if(document.activeElement!==$('nama'))$('nama').value=drafts[k].name}
 }
 const pick=(id,m,ok,bad)=>`<div class="pick">${[['o','ok',ok],['b','bad',bad]].map(([k,s,l])=>`<label><input class="${k}" type="checkbox" value="${s}" data-pick data-k="${k}"${m.s===s?' checked':''}>${l}</label>`).join('')}</div>`;
 const row=(id,name,sub,m,ok,bad,why)=>`<fieldset class="row ${m.s||''}" data-id="${esc(id)}" aria-label="${esc(name)}"><div class="in"><div class="nm">${esc(name)}${sub}</div>${pick(id,m,ok,bad)}${m.s==='bad'&&why?`<div class="why">${why}</div>`:''}</div></fieldset>`;
@@ -622,6 +630,7 @@ function progress(){
   const has=perItem()?Object.keys(s).length:s;
   $('stat').textContent=d?(has?'Ada perubahan yang belum disimpan':'Belum disimpan'):has?(perItem()?`${has} ${view==='apd'?'APD':'alat'} tersimpan`:`Tersimpan ${s.time} oleh ${s.name}`):lihat()?'Belum diisi petugas':'Belum disimpan';
   $('buang').hidden=!d;$('simpan').hidden=!!has&&!d;
+  $('hapusIsi').hidden=!!d||!has||!(perItem()?Object.values(s):[s]).some(bolehHapus);
   const x=kurang();$('simpan').disabled=!!x;$('kurang').hidden=!x||$('simpan').hidden;$('kurang').textContent=x?x[0]+(x[1]?' Lihat':''):'';
 }
 $('list').addEventListener('change',e=>{
@@ -643,6 +652,31 @@ $('kunci').addEventListener('input',()=>{edit(d=>d.lock=$('kunci').value);progre
 $('tgl').addEventListener('change',e=>{if(e.target.value)date=e.target.value;render()});
 $('shift').addEventListener('change',e=>{shift=e.target.value;render()});
 $('buang').onclick=async()=>{if(await ask('Batalkan isian yang belum disimpan pada formulir ini?','Batalkan isian')){delete drafts[key()];keep();render()}};
+
+// Menghapus isian tersimpan yang salah. Petugas hanya isiannya sendiri, pemilik semua.
+$('hapusIsi').onclick=async()=>{
+  const s=saved();if(!s||!db)return;
+  const f=view,dd=date.slice(8),ym=date.slice(0,7),h=shift,kosong=db.kosong();
+  const a=perItem()?Object.entries(s).filter(([,r])=>bolehHapus(r)):[[null,s]];if(!a.length||!bolehHapus(a[0][1]))return;
+  const nama={apd:'APD',troli:'troli',defib:'defibrilator',oksigen:'oksigen',alat:'alat medis'}[f],oleh=[...new Set(a.map(([,r])=>r.name))].join(', ');
+  if(!await ask(`Hapus isian ${nama} ${longDate(date)}${byShift()?', '+shName(h).toLowerCase():''}, yang diisi ${oleh}? Isian yang dihapus tidak bisa dikembalikan dan tidak ikut tercetak.`,'Hapus isian'))return;
+  const jalur=f==='troli'?sheetStart(date):f==='oksigen'?ym:date,tgl=date;
+  $('isi').inert=true;
+  try{
+    for(const [id,lama] of a){
+      const ref=db.doc(f+'/'+(id?ym+'~'+id:jalur)),x=await ref.get(),v=x.exists?x.data():{},hari=(v.days||{})[dd];
+      const r=f==='defib'?(v.hapus?null:v):id?hari:(hari||{})[h];
+      if(!r||!r.at)continue;
+      if(r.at!==lama.at){toast('Isian ini baru saja diubah petugas lain. Periksa lagi sebelum menghapus.');return}
+      if(f==='defib'){
+        await ref.update({ym,date:tgl,hapus:true,...Object.fromEntries([...PARTS.map(([p])=>p),'photo','ed1','ed2','note','name','sig','time','at','oleh'].map(p=>[p,kosong]))});
+        if(r.photo&&assets)assets.delete(r.photo).catch(()=>{});
+      }else await ref.update({ym,days:{[dd]:id?kosong:{[h]:kosong}}});
+    }
+    toast('Isian dihapus.');
+  }catch(e){console.warn(e);toast('Belum terhapus. Periksa internet, lalu coba lagi.')}
+  finally{$('isi').inert=false;render()}
+};
 
 /* ---------- Foto ---------- */
 const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('img'));i.src=u});
@@ -712,39 +746,39 @@ $('simpan').onclick=async()=>{
   if(!db||!units||!stok||!tools)return toast('Data bersama belum terhubung. Coba lagi sebentar.');
   if(kurang())return progress();
   const k=key(),d=drafts[k]||{},v=values(),dd=date.slice(8),ym=date.slice(0,7),b=d.base;
-  const by={name:$('nama').value.trim(),sig:packSig(),time:nowTime(),at:Date.now()};
+  const by={name:$('nama').value.trim(),sig:packSig(),time:nowTime(),at:Date.now(),oleh:akunId()};
   const clash=r=>ask(`Formulir ini sudah diisi ${r.name} pukul ${r.time}. Ganti dengan isian Anda?`,'Ganti isian');
   $('isi').inert=true;$('simpan').textContent='Menyimpan…';
   try{
     if(perItem()){
       const todo=[];
       for(const u of own().filter(u=>d.v[u.id])){const ref=db.doc(view+'/'+apdId(u.id));todo.push({u,ref,s:await ref.get()})}
-      const c=todo.map(({u,s})=>({u,r:s.exists&&(s.data().days||{})[dd]})).find(({u,r})=>r&&r.at!==((b||{})[u.id]));
+      const c=todo.map(({u,s})=>({u,r:s.exists&&(s.data().days||{})[dd]})).find(({u,r})=>r&&(r.at!==((b||{})[u.id])||!milikku(r)));
       if(c&&!await clash(c.r))return;
       for(const {u,ref,s} of todo){const m=v[u.id],ok=m.s==='ok';
-        if(view==='alat')await put(ref,s,{ym,alat:u.id,name:u.name,seri:u.seri||''},{[dd]:{f:ok||!m.f?1:0,c:ok||!m.c?1:0,note:ok?'':(m.note||'').trim(),name:by.name,time:by.time,at:by.at}});
+        if(view==='alat')await put(ref,s,{ym,alat:u.id,name:u.name,seri:u.seri||''},{[dd]:{f:ok||!m.f?1:0,c:ok||!m.c?1:0,note:ok?'':(m.note||'').trim(),name:by.name,time:by.time,at:by.at,oleh:by.oleh}});
         else await put(ref,s,{ym,unit:u.id,name:u.name,code:u.code||''},{[dd]:{b:ok||!m.b?1:0,t:ok||!m.t?1:0,r:ok||!m.r?1:0,note:ok?'':m.note.trim(),...by}});
         // Yang sudah masuk dikeluarkan dari draf, supaya percobaan ulang tidak dianggap bentrok.
         delete drafts[k].v[u.id];if(drafts[k].base)drafts[k].base[u.id]=by.at;keep()}
     }else if(view==='troli'){
       const st=sheetStart(date),ref=db.doc('troli/'+st),s=await ref.get(),r=s.exists&&((s.data().days||{})[dd]||{})[shift];
-      if(r&&r.at!==b&&!await clash(r))return;
+      if(r&&(r.at!==b||!milikku(r))&&!await clash(r))return;
       const val={},notes={};for(const i of stok){const m=v[i.id];val[i.id]=m.s==='ok'?true:+m.n;notes[i.id]=m.s==='ok'?'':(m.note||'').trim()}
       await put(ref,s,{ym,start:st,lokasi:conf.lokasi||'',items:stok.map(({id,sec,name,qty,unit,edA,edB})=>({id,sec,name,qty,unit,edA:edA||'',edB:edB||''}))},{[dd]:{[shift]:{v:val,notes,lock:$('kunci').value.trim(),...by}}});
     }else if(view==='oksigen'){
       const ref=db.doc('oksigen/'+ym),s=await ref.get(),r=s.exists&&((s.data().days||{})[dd]||{})[shift];
-      if(r&&r.at!==b&&!await clash(r))return;
+      if(r&&(r.at!==b||!milikku(r))&&!await clash(r))return;
       await put(ref,s,{ym,unit:conf.unit||UNIT},{[dd]:{[shift]:{l:+field(d,'l'),...by}}});
     }else{
-      const ref=db.doc('defib/'+date),s=await ref.get(),r=s.exists&&s.data();
-      if(r&&r.at!==b&&!await clash(r))return;
+      const ref=db.doc('defib/'+date),s=await ref.get(),r=s.exists&&!s.data().hapus&&s.data();
+      if(r&&(r.at!==b||!milikku(r))&&!await clash(r))return;
       let photo=r?r.photo:'';
       if(d.img){
         if(!assets)return toast(assets===undefined?'Pengunggah foto belum siap. Coba lagi sebentar.':'Foto belum bisa diunggah. Muat ulang halaman ini.');
         const up=await assets.upload(toBlob(d.img));photo=up.id;imgs[photo]=d.img;
       }
       const old=r&&r.photo;
-      await ref.set({ym,date,photo,...Object.fromEntries(PARTS.map(([x])=>[x,v[x].s==='ok'?1:0])),ed1:field(d,'ed1'),ed2:field(d,'ed2'),note:field(d,'note').trim(),...by});
+      await ref.set({ym,date,hapus:false,photo,...Object.fromEntries(PARTS.map(([x])=>[x,v[x].s==='ok'?1:0])),ed1:field(d,'ed1'),ed2:field(d,'ed2'),note:field(d,'note').trim(),...by});
       if(old&&old!==photo)assets.delete(old).catch(()=>{});
     }
     officer=by.name;delete drafts[k];keep();
