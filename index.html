@@ -295,6 +295,19 @@ html{scroll-padding-top:150px}
 .sapu{animation:sapu .55s ease-out}
 @keyframes sapu{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){#geser,#geser.kiri,#askY.tahan::before{transition:none}#simpan,#simpan.jalan::before,#simpan.jalan::after,.kerangka i,.sapu{animation:none!important}}
+/* Pratinjau PDF */
+#lihatPdf{width:min(1100px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;margin:auto;padding:0;border-radius:0;overflow:hidden}
+#lihatPdf[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lpA,.lpB{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.lpA h2{margin:0}.lpA p{margin:0;min-height:1.4em;color:var(--muted);font-size:.92rem}
+.lpB{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.lpB .btn{flex:1}
+#lpH{overflow:auto;padding:12px;background:#dfe7ef;overscroll-behavior:contain}
+.lembar{width:100%;aspect-ratio:297/210;margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(20,48,77,.2)}
+.lembar canvas{display:block;width:100%;height:auto}
+.lembar.memuat{background:linear-gradient(90deg,#fff 35%,#eef3f8 50%,#fff 65%) 0/300% 100%;animation:kilau 1.3s linear infinite}
+.besar .lembar{width:240%}.gagal{padding:32px 16px;text-align:center}
+@media(min-width:800px){#lihatPdf{height:calc(100vh - 40px);border-radius:20px}.besar .lembar{width:160%}.lpB{justify-content:flex-end}.lpB .btn{flex:none}}
+@media(prefers-reduced-motion:reduce){.lembar.memuat{animation:none}}
 /* Pintu masuk dan peran */
 body:not([data-peran])>:is(header,main,#net,#sinyal){display:none}
 [hidden]{display:none!important}
@@ -324,7 +337,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='d3c311a0a2'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3c656dca8c'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -393,7 +406,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
   </section>
 
   <section id="cetak" hidden>
-    <h2 class="big">Siap dicetak</h2><p class="lead">Pilih bulannya, lalu unduh formulir yang dibutuhkan.</p>
+    <h2 class="big">Siap dicetak</h2><p class="lead">Pilih bulannya, lalu lihat formulirnya sebelum diunduh.</p>
     <div class="tools"><label class="f">Bulan<input type="month" id="bulan" required></label>
       <button class="btn dl" id="csv">Unduh untuk Excel</button></div>
     <div id="sheets"></div>
@@ -424,6 +437,11 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </main>
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><form method="dialog"><button class="btn" value="">Batal</button><button class="btn main" id="askY" value="y"></button></form></dialog>
 <dialog id="ed" aria-labelledby="edT"><h2 id="edT"></h2><form id="edF"><div id="edI"></div><div class="end"><button class="btn" type="button" id="edX">Batal</button><button class="btn main">Simpan</button></div></form></dialog>
+<dialog id="lihatPdf" aria-labelledby="lpJ">
+  <div class="lpA"><div><h2 id="lpJ">Pratinjau PDF</h2><p id="lpN" role="status"></p></div><button class="btn sm" id="lpZ" aria-pressed="false">Perbesar</button></div>
+  <div id="lpH" tabindex="0" role="group" aria-label="Halaman PDF"></div>
+  <div class="lpB"><button class="btn" id="lpX">Tutup</button><button class="btn main dl" id="lpU">Unduh PDF</button></div>
+</dialog>
 <div id="toast" role="alert" hidden></div>
 <script src="firebase.js"></script>
 <script>const FBCFG={"apiKey": "AIzaSyBviBYIEyc4xXE4GHyTHD-wB8ZflLiBePc", "authDomain": "ceklis-cathlab.firebaseapp.com", "projectId": "ceklis-cathlab", "appId": "1:323167228971:web:8352fb6f5b15e910fb066e"};
@@ -495,7 +513,7 @@ try{officer=JSON.parse(localStorage.getItem(DK)||'{}').officer||''}catch(e){}
 keep();
 
 let tt;
-function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5500)}
+function toast(m){(document.querySelector('dialog[open]')||document.body).append($('toast'));$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5500)}
 function net(m){$('net').textContent=m||'';$('net').hidden=!m}
 // tahan: tombol harus ditahan sampai penuh, supaya tidak terhapus karena salah ketuk.
 function ask(text,yes,tahan=false){
@@ -990,9 +1008,35 @@ async function makePdf(name,pages,orientation='landscape'){
   let L=null;try{L=await getLogo()}catch(e){toast('Logo gagal dimuat. PDF memakai tulisan nama rumah sakit.')}
   const d=new jspdf.jsPDF({orientation,format:'a4',compress:true});
   for(let i=0;i<pages.length;i++){if(i)d.addPage();await pages[i](d,L)}
+  pratinjau(name+'.pdf',d.output('blob'),d.getNumberOfPages());
   if(d.lost)toast('Ada foto yang gagal dimuat. Periksa koneksi, lalu buat PDF lagi.');
-  await saveFile(name+'.pdf',d.output('blob'));
 }
+// Pratinjau digambar sendiri karena Chrome di HP tidak bisa menampilkan PDF di dalam halaman.
+let penampil=null,giliran=0,berkas=null;
+const pdfLib=()=>penampil??=import(new URL('pdf.js',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.js',location.href).href;return m}).catch(e=>{penampil=null;throw e});
+async function pratinjau(nama,blob,n){
+  const g=++giliran,H=$('lpH'),W=$('lpN');berkas={nama,blob};perbesar(false);
+  H.innerHTML=[...Array(n)].map((_,i)=>`<div class="lembar memuat" role="img" aria-label="Halaman ${i+1} dari ${n}"></div>`).join('');W.textContent='Menyiapkan pratinjau…';
+  $('lihatPdf').showModal();H.scrollTop=0;let p=null;
+  try{
+    const L=await pdfLib();if(g!==giliran)return;
+    p=await L.getDocument({data:await blob.arrayBuffer(),standardFontDataUrl:new URL('./',location.href).href,isEvalSupported:false}).promise;
+    for(let i=1;i<=n;i++){
+      if(g!==giliran)return;
+      const s=await p.getPage(i),u=s.getViewport({scale:1}),v=s.getViewport({scale:Math.min(1700,Math.max(1400,H.clientWidth*(devicePixelRatio||1)))/u.width}),c=document.createElement('canvas');
+      c.width=Math.round(v.width);c.height=Math.round(v.height);
+      const e=H.children[i-1];e.style.aspectRatio=c.width+'/'+c.height;
+      await s.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(g!==giliran)return;
+      e.append(c);e.classList.remove('memuat');W.textContent=n>1?`${i<n?'Memuat halaman '+(i+1)+' dari':'Total'} ${n}${i<n?'':' halaman'}`:'1 halaman';
+    }
+  }catch(e){if(g===giliran){console.warn(e);H.innerHTML='<p class="gagal">Pratinjau tidak bisa ditampilkan. PDF tetap bisa diunduh.</p>';W.textContent=''}}
+  finally{if(p)p.destroy()}
+}
+function perbesar(v){$('lpH').classList.toggle('besar',v);$('lpZ').textContent=v?'Perkecil':'Perbesar';$('lpZ').setAttribute('aria-pressed',v)}
+$('lpZ').onclick=()=>perbesar(!$('lpH').classList.contains('besar'));
+$('lpX').onclick=()=>$('lihatPdf').close();
+$('lpU').onclick=()=>berkas&&saveFile(berkas.nama,berkas.blob);
+$('lihatPdf').addEventListener('close',()=>{giliran++;berkas=null;$('lpH').innerHTML=''});
 const slug=s=>plain(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sheetsOf=ym=>[1,8,15,22,29].filter(x=>x<=daysIn(ym)).map(x=>ym+'-'+p2(x));
 function apdSheets(ym,c='apd'){
@@ -1005,13 +1049,13 @@ function drawSheets(){
   const ym=$('bulan').value||today().slice(0,7);$('bulan').value=ym;
   const m=month(ym);
   if(!units||!stok||!tools||!FORMS.every(f=>m.ready[f])){isiKe($('sheets'),KERANGKA);return}
-  const line=(t,s,a,l)=>`<div class="line"><div>${esc(t)}<small>${esc(s)}</small></div><button class="btn sm dl" data-pdf="${esc(a)}" aria-label="Unduh PDF ${esc(l||t)}">Unduh PDF</button></div>`;
+  const line=(t,s,a,l)=>`<div class="line"><div>${esc(t)}<small>${esc(s)}</small></div><button class="btn sm" data-pdf="${esc(a)}" aria-label="Lihat PDF ${esc(l||t)}">Lihat PDF</button></div>`;
   const u=apdSheets(ym),al=apdSheets(ym,'alat'),df=defibs(ym),cnt=r=>Object.keys((r&&r.days)||{}).length;
-  isiKe($('sheets'),`<div class="card sheet"><div class="sh"><h2>APD radiasi</h2>${u.length>1?'<button class="btn main sm dl" data-pdf="apd">Semua APD</button>':''}</div>${u.map(x=>line([x.name,x.code].filter(Boolean).join(' / '),`${cnt(x.rec)} hari terisi`,'apd:'+x.id)).join('')||'<p class="hint">Belum ada APD.</p>'}</div>
+  isiKe($('sheets'),`<div class="card sheet"><div class="sh"><h2>APD radiasi</h2>${u.length>1?'<button class="btn main sm" data-pdf="apd">Semua APD</button>':''}</div>${u.map(x=>line([x.name,x.code].filter(Boolean).join(' / '),`${cnt(x.rec)} hari terisi`,'apd:'+x.id)).join('')||'<p class="hint">Belum ada APD.</p>'}</div>
   <div class="card sheet"><h2 style="margin-bottom:8px">Troli emergency</h2>${sheetsOf(ym).map(s=>{const r=m.troli[s],k=Object.values((r&&r.days)||{}).reduce((n,x)=>n+Object.keys(x).length,0);return line(`Tanggal ${+s.slice(8)} sampai ${Math.min(+s.slice(8)+6,daysIn(ym))}`,`${k} shift terisi`,'troli:'+s,'troli tanggal '+ +s.slice(8))}).join('')}</div>
   <div class="card sheet"><h2 style="margin-bottom:8px">Defibrilator dan laringoskop</h2>${line(monthName(ym),`${df.length} hari terisi, 3 hari per lembar`,'defib','defibrilator')}</div>
   <div class="card sheet"><h2 style="margin-bottom:8px">Oksigen portable</h2>${line(monthName(ym),`${Object.values((m.oksigen[ym]||{}).days||{}).reduce((n,x)=>n+Object.keys(x).length,0)} dinas terisi`,'oksigen','oksigen portable')}</div>
-  <div class="card sheet"><div class="sh"><h2>Alat medis</h2>${al.length>1?'<button class="btn main sm dl" data-pdf="alat">Semua alat</button>':''}</div>${al.map(x=>line(x.name,`${cnt(x.rec)} hari terisi${x.seri?', no. seri '+x.seri:''}`,'alat:'+x.id)).join('')||'<p class="hint">Belum ada alat medis.</p>'}</div>`);
+  <div class="card sheet"><div class="sh"><h2>Alat medis</h2>${al.length>1?'<button class="btn main sm" data-pdf="alat">Semua alat</button>':''}</div>${al.map(x=>line(x.name,`${cnt(x.rec)} hari terisi${x.seri?', no. seri '+x.seri:''}`,'alat:'+x.id)).join('')||'<p class="hint">Belum ada alat medis.</p>'}</div>`);
 }
 $('sheets').onclick=async e=>{
   const b=e.target.closest('[data-pdf]');if(!b)return;
@@ -1091,7 +1135,7 @@ function tab(t){
   view=t;document.body.dataset.v=t;const isi=FORMS.includes(t);
   $('isi').hidden=!isi;$('cetak').hidden=t!=='cetak';$('set').hidden=t!=='set';$('pengguna').hidden=t!=='pengguna';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(t==='cetak')jspdfLib().catch(()=>{});
+  if(t==='cetak'){jspdfLib().catch(()=>{});pdfLib().catch(()=>{})}
   document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
   render();scrollTo(0,0);
 }
