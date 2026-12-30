@@ -335,10 +335,17 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 @media(max-width:359px){.brand{padding-left:10px;padding-right:10px}.brand img{height:28px}nav .lain button{min-width:0;font-size:.8rem}nav .isian button{font-size:.8rem}}
 #kIsi{font-size:1.5rem;font-weight:700;letter-spacing:.2em;text-align:center}
 .kotak select{width:100%;min-height:46px;padding:0 10px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:inherit;font:inherit}
+/* Profil */
+#profil{max-width:620px}#profil .card{margin-top:16px}#profil h2:not(.big){font-size:1.15rem;margin-bottom:6px}#profil .card>.btn,#profil form .btn{margin-top:14px}#profil form .f{margin-top:14px}
+#profil dl{margin:0;display:grid;gap:12px}#profil dt{color:var(--muted);font-size:.92rem}#profil dd{margin:0;font-weight:700;overflow-wrap:anywhere}#pMilik{margin-top:14px}
+.kabar{margin-top:12px;padding:10px 14px;border-radius:12px;background:#fdf1f0;color:var(--bad)}.kabar.ok{background:var(--ok-bg);color:#0b5a25}
+#pIsi{font-size:1.5rem;font-weight:700;letter-spacing:.2em;text-align:center}#pKirim{width:100%}.dua{display:flex;gap:10px}.dua .btn{flex:1}
+@media(max-width:399px){[data-peran=pemilik] .brand{padding-left:10px;padding-right:10px}[data-peran=pemilik] .brand img{height:28px}[data-peran=pemilik] nav .lain button{min-width:0;font-size:.8rem}}
+@media(min-width:960px) and (max-width:1179px){nav button{flex-direction:column;gap:2px;padding:0 9px}}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3b15f9f767'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='0fa890426c'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -358,16 +365,15 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
         <button class="btn main" id="gKirim">Masuk</button>
       </form>
       <button class="btn" type="button" id="gGanti"></button>
-      <button class="tautan" type="button" id="gUbah">Ubah tipe akun</button>
       <button class="tautan" type="button" id="gLupa">Lupa kata sandi</button>
     </div>
     <div id="g-tunggu" hidden><h1 id="tJudul"></h1><p id="tIsi"></p>
-      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, hanya melihat</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="uBatal" hidden>Batal, buka ceklis</button><button class="btn" type="button" id="gKeluar">Keluar</button></div>
+      <form id="tKode" hidden><label class="f">Tipe akun<select id="tTipe"><option value="petugas">Petugas, mengisi dan mencetak</option><option value="pemantau">Pemantau, hanya melihat</option></select></label><label class="f">Kode 6 angka<input id="kIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><p id="kPesan" role="status" hidden></p><button class="btn main" id="kKirim">Aktifkan akun</button><button class="btn" type="button" id="kMinta">Minta kode baru</button></form><button class="btn" type="button" id="gKeluar">Keluar</button></div>
   </div>
 </div>
 <header>
   <div class="brand"><img src="logo.png" alt="Mayapada Hospital, Experience Better Care" width="839" height="259">
-    <nav aria-label="Menu utama"><div class="isian"><button data-tab="apd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4c0 2-3 2-3 5v9h14v-9c0-3-3-3-3-5V3M8 6c2 3 6 3 8 0M9 14h6"/></svg><span>APD</span><i class="done" hidden>✓</i></button><button data-tab="troli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM4 9h16M4 12.5h16M10.500 7h3M7 16v2M17 16v2"/><circle cx="7" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></svg><span>Troli</span><i class="done" hidden>✓</i></button><button data-tab="defib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21 8.700C21 12 19 15.500 12 20zM6.500 11.500H10l1.500-3 2 5 1.300-2h2.700"/></svg><span>Defib</span><i class="done" hidden>✓</i></button><button data-tab="oksigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10a4 4 0 0 1 8 0v11H8zM10.500 6V4h3v2M13.500 4H18M8 14h8"/></svg><span>Oksigen</span><i class="done" hidden>✓</i></button><button data-tab="alat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15M8 21l4-3 4 3M8 3h8M8 3v2M16 3v2M14.500 7h3v5h-3z"/></svg><span>Alat</span><i class="done" hidden>✓</i></button></div><div class="lain"><button data-tab="cetak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span>Cetak</span></button><button data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg><span>Daftar</span></button><button data-tab="pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg><span>Pengguna</span><i class="baru" hidden></i></button></div></nav></div>
+    <nav aria-label="Menu utama"><div class="isian"><button data-tab="apd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4c0 2-3 2-3 5v9h14v-9c0-3-3-3-3-5V3M8 6c2 3 6 3 8 0M9 14h6"/></svg><span>APD</span><i class="done" hidden>✓</i></button><button data-tab="troli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM4 9h16M4 12.5h16M10.500 7h3M7 16v2M17 16v2"/><circle cx="7" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></svg><span>Troli</span><i class="done" hidden>✓</i></button><button data-tab="defib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.500 4.700 4.700 0 0 1 21 8.700C21 12 19 15.500 12 20zM6.500 11.500H10l1.500-3 2 5 1.300-2h2.700"/></svg><span>Defib</span><i class="done" hidden>✓</i></button><button data-tab="oksigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10a4 4 0 0 1 8 0v11H8zM10.500 6V4h3v2M13.500 4H18M8 14h8"/></svg><span>Oksigen</span><i class="done" hidden>✓</i></button><button data-tab="alat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15M8 21l4-3 4 3M8 3h8M8 3v2M16 3v2M14.500 7h3v5h-3z"/></svg><span>Alat</span><i class="done" hidden>✓</i></button></div><div class="lain"><button data-tab="cetak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span>Cetak</span></button><button data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg><span>Daftar</span></button><button data-tab="pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg><span>Pengguna</span><i class="baru" hidden></i></button><button data-tab="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.200 18.800c.9-2.600 3-4 5.800-4s4.900 1.400 5.800 4"/></svg><span>Profil</span></button></div></nav></div>
 </header>
 <div id="net" role="status" hidden></div>
 <div id="sinyal" role="status" hidden></div>
@@ -434,6 +440,20 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
     <h2 class="big">Pengguna</h2><p class="lead">Petugas bisa mengisi dan mencetak. Pemantau hanya bisa melihat dan mengunduh PDF.</p>
     <div id="orang"></div>
   </section>
+<section id="profil" hidden>
+    <h2 class="big">Profil</h2>
+    <div class="card"><dl><div><dt>Nama</dt><dd id="pNama"></dd></div><div><dt>Email</dt><dd id="pEmail"></dd></div><div><dt>Tipe akun</dt><dd id="pTipe"></dd></div></dl>
+      <p class="hint" id="pMilik" hidden>Akun pemilik tidak bisa diubah atau dihapus dari sini, supaya web selalu punya pengelola.</p></div>
+    <div class="card" id="pUbah"><h2>Ubah tipe akun</h2><p id="pKet"></p>
+      <button class="btn" type="button" id="pMinta">Minta kode</button>
+      <p class="kabar" id="pPesan" role="status" hidden></p>
+      <form id="pKode"><label class="f">Kode 6 angka<input id="pIsi" inputmode="numeric" autocomplete="off" maxlength="7" required></label><button class="btn main" id="pKirim"></button></form></div>
+    <div class="card" id="pHapus"><h2>Hapus akun</h2><p>Anda tidak bisa masuk lagi dengan akun ini. Catatan ceklis yang sudah tersimpan tetap ada atas nama Anda.</p>
+      <button class="btn del" type="button" id="hBuka">Hapus akun</button>
+      <form id="hForm" hidden><label class="f">Kata sandi Anda<input id="hSandi" type="password" autocomplete="current-password" required></label>
+        <p class="kabar" id="hPesan" role="alert" hidden></p>
+        <div class="dua"><button class="btn" type="button" id="hBatal">Batal</button><button class="btn del" id="hKirim">Lanjut hapus</button></div></form></div>
+  </section>
   <p id="akun"><span id="akunN"></span><button class="btn" type="button" id="keluar">Keluar</button></p>
 </main>
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><form method="dialog"><button class="btn" value="">Batal</button><button class="btn main" id="askY" value="y"></button></form></dialog>
@@ -447,6 +467,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 <script src="firebase.js"></script>
 <script>const FBCFG={"apiKey": "AIzaSyBviBYIEyc4xXE4GHyTHD-wB8ZflLiBePc", "authDomain": "ceklis-cathlab.firebaseapp.com", "projectId": "ceklis-cathlab", "appId": "1:323167228971:web:8352fb6f5b15e910fb066e"};
 const KODEURL="https://script.google.com/macros/s/AKfycbwdHBS6PiGenn49DhsZcLZiVsHx440FPGcZtTSMB6REu4gBHj1i7RRMCWZjGtuerC9L-Q/exec";
+const HAPUSAKUN=false;
 // Data bersama lewat Firebase. Perlu internet.
 (()=>{
 const fb=firebase.initializeApp(FBCFG),auth=fb.auth(),fs=fb.firestore();auth.languageCode='id';
@@ -649,7 +670,7 @@ function render(){
   if(drawing){later=true;return}
   greet();
   if(view==='cetak')return drawSheets();
-  if(view==='set'||view==='pengguna')return;
+  if(view==='set'||view==='pengguna'||view==='profil')return;
   month(date.slice(0,7));
   const d=drafts[key()]||{},s=saved(),v=values();
   $('judul').textContent=TITLE[view][0];$('ajak').textContent=lihat()?'Pilih tanggal untuk melihat isian petugas.':TITLE[view][1];$('tgl').value=date;$('kunciL').hidden=view!=='troli';$('shift').hidden=!byShift();
@@ -1141,7 +1162,7 @@ $('logo').onchange=async e=>{
 /* ---------- Navigasi ---------- */
 function tab(t){
   view=t;document.body.dataset.v=t;const isi=FORMS.includes(t);
-  $('isi').hidden=!isi;$('cetak').hidden=t!=='cetak';$('set').hidden=t!=='set';$('pengguna').hidden=t!=='pengguna';
+  $('isi').hidden=!isi;$('cetak').hidden=t!=='cetak';$('set').hidden=t!=='set';$('pengguna').hidden=t!=='pengguna';$('profil').hidden=t!=='profil';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(t==='cetak'){jspdfLib().catch(()=>{});pdfLib().catch(()=>{})}
   document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
@@ -1155,7 +1176,7 @@ setInterval(newDay,60000);
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({view,date,shift,bulan:$('bulan').value}));
 function start(d){d=d||{};if(d.date)date=d.date;if(d.shift)shift=d.shift;$('bulan').value=d.bulan||today().slice(0,7);tab(d.view||'apd');connect().catch(dead)}
-window.tanya=ask;window.kabar=toast;
+window.tanya=ask;window.kabar=toast;window.adaDraf=()=>Object.keys(drafts).length>0;
 window.mulaiApp=(akun,peran)=>{
   if(!officer&&peran!=='pemantau')officer=akun.nama;
   if(peran==='pemantau'){drafts={};officer='';for(const i of ['list','nama','kunci','pad'])$(i).inert=true}
@@ -1173,39 +1194,38 @@ const layar=n=>{for(const k of ['muat','masuk','tunggu'])g('g-'+k).hidden=k!==n;
 const pesan=(t,ok)=>{g('gPesan').textContent=t||'';g('gPesan').className=ok?'ok':'';g('gPesan').hidden=!t};
 const SALAH={'auth/invalid-credential':'Email atau kata sandi salah.','auth/invalid-login-credentials':'Email atau kata sandi salah.','auth/wrong-password':'Email atau kata sandi salah.','auth/user-not-found':'Email atau kata sandi salah.','auth/invalid-email':'Penulisan email belum benar.','auth/email-already-in-use':'Email ini sudah terdaftar. Silakan masuk.','auth/weak-password':'Kata sandi terlalu mudah. Pakai minimal 8 huruf atau angka.','auth/password-does-not-meet-requirements':'Kata sandi terlalu mudah. Pakai minimal 8 huruf atau angka.','auth/network-request-failed':'Tidak ada internet. Coba lagi setelah tersambung.','auth/too-many-requests':'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.','auth/user-disabled':'Akun ini dinonaktifkan. Hubungi pemilik.'};
 const salah=e=>SALAH[e&&e.code]||'Belum berhasil. Coba lagi sebentar.';
-let daftar=false,ubah=false;
+let daftar=false;
 // Pilihan disimpan supaya tetap ada setelah halaman dimuat ulang.
 const ingat={ambil:k=>{try{return sessionStorage[k]||''}catch(e){return ''}},simpan:(k,v)=>{try{v?sessionStorage[k]=v:sessionStorage.removeItem(k)}catch(e){}}};
-function mode(d,u=false){daftar=d;ubah=u;g('gTipeL').hidden=!d;g('gUbah').hidden=d||u;g('gJudul').textContent=d?'Daftar akun':u?'Ubah tipe akun':'Masuk';g('gKet').textContent=u?'Masuk dulu dengan akun yang ingin diubah.':'Ceklis harian alat Cathlab';g('gNamaL').hidden=!d;g('gNama').required=d;g('gKirim').textContent=d?'Daftar':u?'Lanjut':'Masuk';g('gSandi').autocomplete=d?'new-password':'current-password';g('gSandi').minLength=d?8:1;g('gGanti').textContent=u?'Kembali ke halaman masuk':d?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';g('gLupa').hidden=d;g('gInfo').hidden=!d;pesan('')}
-g('gGanti').onclick=()=>mode(!ubah&&!daftar);g('gUbah').onclick=()=>mode(false,true);
+function mode(d){daftar=d;g('gTipeL').hidden=!d;g('gJudul').textContent=d?'Daftar akun':'Masuk';g('gKet').textContent='Ceklis harian alat Cathlab';g('gNamaL').hidden=!d;g('gNama').required=d;g('gKirim').textContent=d?'Daftar':'Masuk';g('gSandi').autocomplete=d?'new-password':'current-password';g('gSandi').minLength=d?8:1;g('gGanti').textContent=d?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';g('gLupa').hidden=d;g('gInfo').hidden=!d;pesan('')}
+g('gGanti').onclick=()=>mode(!daftar);
 g('gLihat').onchange=e=>g('gSandi').type=e.target.checked?'text':'password';
-g('gForm').onsubmit=async e=>{e.preventDefault();const b=g('gKirim'),em=g('gEmail').value.trim(),s=g('gSandi').value;b.disabled=true;pesan('');ingat.simpan('ubah',ubah?'1':'');if(daftar)ingat.simpan('tipe',g('gTipe').value);
+g('gForm').onsubmit=async e=>{e.preventDefault();const b=g('gKirim'),em=g('gEmail').value.trim(),s=g('gSandi').value;b.disabled=true;pesan('');if(daftar)ingat.simpan('tipe',g('gTipe').value);
   try{if(daftar){namaBaru=g('gNama').value.trim();if(!namaBaru){pesan('Isi nama dulu.');return}await auth.createUserWithEmailAndPassword(em,s)}else await auth.signInWithEmailAndPassword(em,s);g('gForm').reset();g('gSandi').type='password'}
   catch(x){pesan(salah(x))}finally{b.disabled=false}};
 g('gLupa').onclick=async()=>{const em=g('gEmail').value.trim();if(!em)return pesan('Tulis email Anda di atas, lalu ketuk Lupa kata sandi lagi.');
   try{await auth.sendPasswordResetEmail(em)}catch(x){if(x.code!=='auth/user-not-found')return pesan(salah(x))}pesan('Jika email itu terdaftar, tautan untuk mengganti kata sandi sudah dikirim. Periksa juga folder Spam.',true)};
 async function keluar(){
   if(jalan){if(!await tanya('Keluar dari akun? Isian yang belum disimpan akan dihapus.','Keluar'))return}
-  if(berhenti)berhenti();ingat.simpan('ubah','');await auth.signOut();lokal.bersih();location.reload();
+  if(berhenti)berhenti();await auth.signOut();lokal.bersih();location.reload();
 }
 // Kode dibuat dan diperiksa di server. Halaman ini hanya meneruskan.
 const SEBAB={sama:'Akun ini sudah bertipe itu. Pilih tipe yang lain.',salah:'Kode belum cocok. Periksa lagi angkanya.',habis:'Terlalu banyak kode salah. Ketuk Minta kode baru.',tunggu:'Kode baru saja dikirim ke pemilik. Tunggu 2 menit sebelum meminta lagi.',batas:'Permintaan kode sudah terlalu sering. Hubungi pemilik.',belum:'Kode belum dibuat. Ketuk Minta kode baru.',status:'Status akun ini sudah berubah. Muat ulang halaman.'};
 const kabarKode=(t,ok)=>{g('kPesan').textContent=t;g('kPesan').className=ok?'ok':'';g('kPesan').hidden=!t};
-async function server(aksi,kode){const r=await fetch(KODEURL,{method:'POST',body:JSON.stringify({aksi,kode,tipe:g('tTipe').value,token:await auth.currentUser.getIdToken()})});return r.json()}
+async function server(aksi,kode,tipe=g('tTipe').value){const r=await fetch(KODEURL,{method:'POST',body:JSON.stringify({aksi,kode,tipe,token:await auth.currentUser.getIdToken()})});return r.json()}
 async function minta(){g('kMinta').disabled=true;kabarKode('Mengirim kode ke pemilik…',true);
   try{const r=await server('minta');kabarKode(r.ok?'Kode sudah dikirim ke email pemilik.':SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.',r.ok)}catch(e){kabarKode(navigator.onLine?'Kode belum terkirim. Muat ulang halaman ini, lalu ketuk Minta kode baru.':'Tidak ada internet. Sambungkan dulu, lalu ketuk Minta kode baru.')}g('kMinta').disabled=false}
 g('kMinta').onclick=minta;
-g('tTipe').onchange=()=>{if(!ubahDari)ingat.simpan('tipe',g('tTipe').value);kabarKode('Ketuk Minta kode supaya pemilik menerima kode untuk tipe ini.',true)};
-// Akun aktif yang ingin pindah tipe. Tipe lama tetap berlaku sampai kode dari pemilik benar.
-let ubahDari='';
-function layarUbah(d){if(ubahDari)return;ubahDari=d.peran;tunggu('Ubah tipe akun',d.nama+' sekarang '+PERAN[d.peran]+'. Pilih tipe baru, minta kode, lalu masukkan kode yang diberikan pemilik.',true);g('tTipe').value=d.peran==='petugas'?'pemantau':'petugas';g('kKirim').textContent='Ubah tipe akun';g('kMinta').textContent='Minta kode';g('uBatal').hidden=false;kabarKode('')}
-g('uBatal').onclick=()=>{ingat.simpan('ubah','');location.reload()};
+g('tTipe').onchange=()=>{ingat.simpan('tipe',g('tTipe').value);kabarKode('Ketuk Minta kode supaya pemilik menerima kode untuk tipe ini.',true)};
 g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
   try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok)}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
 g('gKeluar').onclick=g('keluar').onclick=keluar;
 function tunggu(judul,isi,pakaiKode){g('tKode').hidden=!pakaiKode;g('tJudul').textContent=judul;g('tIsi').textContent=isi;layar('tunggu')}
 async function akun(u,s){
+  if(menghapus)return;
   if(!s.exists){
+    // Akun dihapus dari perangkat lain.
+    if(jalan){if(s.metadata.fromCache)return;menghapus=true;return selesaiHapus()}
     if(s.metadata.fromCache)return navigator.onLine?layar('muat'):tunggu('Belum ada internet','Sambungkan internet, lalu halaman ini terbuka sendiri.');
     if(membuat)return;membuat=true;
     try{await fs.doc('users/'+u.uid).set({nama:(namaBaru||u.email.split('@')[0]).slice(0,60),email:u.email,status:'menunggu',peran:'',at:firebase.firestore.FieldValue.serverTimestamp()});g('tTipe').value=ingat.ambil('tipe')||'petugas';minta()}
@@ -1213,12 +1233,10 @@ async function akun(u,s){
     membuat=false;return}
   const d=s.data();
   if(d.status==='aktif'&&PERAN[d.peran]){
-    if(!jalan&&ingat.ambil('ubah')){
-      if(d.peran==='pemilik'||(ubahDari&&ubahDari!==d.peran))ingat.simpan('ubah','');else return layarUbah(d)}
-    if(jalan&&jalan!==d.peran)return location.reload();
+    if(jalan&&jalan!==d.peran){ingat.simpan('kabar','Tipe akun sekarang '+PERAN[d.peran]+'.');return location.reload()}
     if(jalan)return;
     jalan=d.peran;body.dataset.peran=jalan;g('akunN').textContent=d.nama+', '+PERAN[jalan];layar('');
-    mulaiApp(d,jalan);if(jalan==='pemilik')pengguna(u.uid);return}
+    profil(d);mulaiApp(d,jalan);const k=ingat.ambil('kabar');if(k){ingat.simpan('kabar','');kabar(k)}if(jalan==='pemilik')pengguna(u.uid);return}
   if(jalan){lokal.bersih();return location.reload()}
   if(d.status==='ditolak')tunggu('Akses tidak diberikan','Pemilik belum mengizinkan akun '+d.email+' membuka ceklis ini. Hubungi pemilik jika ini keliru.');
   else {if(!g('tKode').hidden&&!g('g-tunggu').hidden)return;g('tTipe').value=ingat.ambil('tipe')||'petugas';tunggu('Masukkan kode dari pemilik','Kode untuk '+d.nama+' ('+d.email+') dikirim ke pemilik web. Mintalah kodenya kepada pemilik.',true)}
@@ -1226,10 +1244,46 @@ async function akun(u,s){
 layar('muat');mode(false);
 lokal.siap.then(()=>auth.onAuthStateChanged(u=>{
   if(berhenti){berhenti();berhenti=null}
-  if(!u){if(jalan)return location.reload();return layar('masuk')}
+  if(menghapus)return;
+  if(!u){if(jalan)return location.reload();layar('masuk');const k=ingat.ambil('kabar');if(k){ingat.simpan('kabar','');pesan(k,true)}return}
   layar(jalan?'':'muat');
   berhenti=fs.doc('users/'+u.uid).onSnapshot({includeMetadataChanges:true},s=>akun(u,s),()=>{if(!jalan)tunggu('Belum tersambung','Periksa internet, lalu muat ulang halaman ini.')});
 }));
+
+/* ---------- Profil ---------- */
+const BISA={petugas:'bisa mengisi dan mencetak',pemantau:'hanya melihat dan mengunduh PDF'};
+let menghapus=false;
+const catat=(i,t,ok)=>{g(i).textContent=t;g(i).className='kabar'+(ok?' ok':'');g(i).hidden=!t};
+function profil(d){
+  g('pNama').textContent=d.nama;g('pEmail').textContent=d.email;g('pTipe').textContent=PERAN[d.peran];
+  const milik=d.peran==='pemilik',baru=d.peran==='petugas'?'pemantau':'petugas';
+  g('pUbah').hidden=milik;g('pHapus').hidden=milik||!HAPUSAKUN;g('pMilik').hidden=!milik;if(milik)return;
+  g('pKet').textContent=`Akun Anda sekarang ${PERAN[d.peran]}, ${BISA[d.peran]}. Untuk menjadi ${PERAN[baru]}, ${BISA[baru]}, mintalah kode kepada pemilik.`;
+  g('pKirim').textContent='Ubah menjadi '+PERAN[baru];
+  g('pMinta').onclick=async()=>{const b=g('pMinta');b.disabled=true;catat('pPesan','Mengirim kode ke pemilik…',true);
+    try{const r=await server('minta','',baru);catat('pPesan',r.ok?'Kode sudah dikirim ke email pemilik. Mintalah kodenya, lalu tulis di bawah.':(SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.').replace('Minta kode baru','Minta kode'),r.ok)}
+    catch(e){catat('pPesan',navigator.onLine?'Kode belum terkirim. Coba lagi sebentar.':'Tidak ada internet. Sambungkan dulu, lalu coba lagi.')}b.disabled=false};
+  g('pKode').onsubmit=async e=>{e.preventDefault();
+    if(adaDraf()&&!await tanya('Ada isian yang belum disimpan. Isian itu hilang jika tipe akun diubah sekarang.','Tetap ubah'))return;
+    const b=g('pKirim');b.disabled=true;catat('pPesan','Memeriksa kode…',true);
+    try{const r=await server('periksa',g('pIsi').value,baru);catat('pPesan',r.ok?'Kode benar. Mengubah tipe akun…':(SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.').replace('Minta kode baru','Minta kode'),r.ok)}
+    catch(x){catat('pPesan','Kode belum bisa diperiksa. Periksa internet.')}b.disabled=false};
+}
+// Akses dihapus lebih dulu, baru data masuknya. Catatan ceklis tidak ikut terhapus.
+async function selesaiHapus(t='Akun ini sudah dihapus.'){if(berhenti)berhenti();ingat.simpan('kabar',t);lokal.bersih();try{await auth.signOut()}catch(e){}location.reload()}
+const bukaHapus=v=>{g('hForm').hidden=!v;g('hBuka').hidden=v;g('hForm').reset();catat('hPesan','');if(v)g('hSandi').focus()};
+g('hBuka').onclick=()=>bukaHapus(true);g('hBatal').onclick=()=>bukaHapus(false);
+g('hForm').onsubmit=async e=>{e.preventDefault();const b=g('hKirim'),u=auth.currentUser;if(!navigator.onLine)return catat('hPesan','Tidak ada internet. Sambungkan dulu, lalu coba lagi.');
+  b.disabled=true;catat('hPesan','Memeriksa kata sandi…',true);
+  try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,g('hSandi').value))}
+  catch(x){b.disabled=false;return catat('hPesan',/credential|password/.test(x.code)?'Kata sandi salah.':salah(x))}
+  catat('hPesan','');b.disabled=false;
+  if(!await tanya(`Hapus akun ${u.email}? Akun tidak bisa dikembalikan, dan isian yang belum disimpan ikut hilang. Catatan ceklis yang sudah tersimpan tetap ada.`,'Tahan untuk hapus',true))return;
+  b.disabled=true;menghapus=true;catat('hPesan','Menghapus akun…',true);
+  try{await fs.doc('users/'+u.uid).delete()}catch(x){menghapus=false;b.disabled=false;return catat('hPesan','Akun belum terhapus. Periksa internet, lalu coba lagi.')}
+  let habis=false;for(let i=0;i<3&&!habis;i++)try{await u.delete();habis=true}catch(x){await new Promise(r=>setTimeout(r,1500))}
+  selesaiHapus(habis?'Akun sudah dihapus.':'Akses sudah dihapus, tetapi email masih tercatat untuk masuk. Hubungi pemilik.');
+};
 
 /* ---------- Pengguna, khusus pemilik ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
