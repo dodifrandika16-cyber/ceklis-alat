@@ -346,7 +346,7 @@ body:not([data-peran=pemilik]) .set{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
-<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='19fe493272'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
+<script>(async()=>{try{const v=(await(await fetch('versi.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='34405f73d4'&&sessionStorage.versi!==v){sessionStorage.versi=v;location.replace('./?v='+v)}}catch(e){}})()</script>
 <noscript><p style="padding:24px;font:20px/1.5 sans-serif">Halaman ini perlu dibuka lewat Chrome.</p></noscript>
 <div id="gerbang">
   <div class="kotak">
@@ -1220,8 +1220,20 @@ async function minta(){g('kMinta').disabled=true;kabarKode('Mengirim kode ke pem
   try{const r=await server('minta');kabarKode(r.ok?'Kode sudah dikirim ke email pemilik.':SEBAB[r.sebab]||'Kode belum terkirim. Coba lagi sebentar.',r.ok)}catch(e){kabarKode(navigator.onLine?'Kode belum terkirim. Muat ulang halaman ini, lalu ketuk Minta kode baru.':'Tidak ada internet. Sambungkan dulu, lalu ketuk Minta kode baru.')}g('kMinta').disabled=false}
 g('kMinta').onclick=minta;
 g('tTipe').onchange=()=>{ingat.simpan('tipe',g('tTipe').value);kabarKode('Ketuk Minta kode supaya pemilik menerima kode untuk tipe ini.',true)};
+// Kode benar: buka ceklis sendiri. Sambungan pemantau bisa putus saat pendaftar pindah aplikasi untuk mengambil kode.
+// Jika data terbaru tidak segera datang, halaman dimuat ulang. Akun tetap masuk.
+async function buka(lama){
+  const u=auth.currentUser,tunda=ms=>new Promise(r=>setTimeout(r,ms)),habis=Date.now()+5000;
+  while(jalan===lama&&Date.now()<habis){
+    const s=await Promise.race([fs.doc('users/'+u.uid).get({source:'server'}).catch(()=>null),tunda(habis-Date.now())]);
+    if(jalan!==lama)return;
+    if(s&&s.exists&&s.data().status==='aktif'&&s.data().peran!==lama)return akun(u,s);
+    await tunda(400);
+  }
+  if(jalan===lama)location.reload();
+}
 g('tKode').onsubmit=async e=>{e.preventDefault();g('kKirim').disabled=true;kabarKode('Memeriksa kode…',true);
-  try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok)}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
+  try{const r=await server('periksa',g('kIsi').value);kabarKode(r.ok?'Kode benar. Membuka ceklis…':SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.',r.ok);if(r.ok)return buka('')}catch(x){kabarKode('Kode belum bisa diperiksa. Periksa internet.')}g('kKirim').disabled=false};
 g('gKeluar').onclick=g('keluar').onclick=keluar;
 function tunggu(judul,isi,pakaiKode){g('tKode').hidden=!pakaiKode;g('tJudul').textContent=judul;g('tIsi').textContent=isi;layar('tunggu')}
 async function akun(u,s){
@@ -1269,7 +1281,7 @@ function profil(d){
   g('pKode').onsubmit=async e=>{e.preventDefault();
     if(adaDraf()&&!await tanya('Ada isian yang belum disimpan. Isian itu hilang jika tipe akun diubah sekarang.','Tetap ubah'))return;
     const b=g('pKirim');b.disabled=true;catat('pPesan','Memeriksa kode…',true);
-    try{const r=await server('periksa',g('pIsi').value,baru);catat('pPesan',r.ok?'Kode benar. Mengubah tipe akun…':(SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.').replace('Minta kode baru','Minta kode'),r.ok)}
+    try{const r=await server('periksa',g('pIsi').value,baru);catat('pPesan',r.ok?'Kode benar. Mengubah tipe akun…':(SEBAB[r.sebab]||'Kode belum bisa diperiksa. Coba lagi sebentar.').replace('Minta kode baru','Minta kode'),r.ok);if(r.ok)return buka(d.peran)}
     catch(x){catat('pPesan','Kode belum bisa diperiksa. Periksa internet.')}b.disabled=false};
 }
 // Akses dihapus lebih dulu, baru data masuknya. Catatan ceklis tidak ikut terhapus.
